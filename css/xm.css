@@ -1411,3 +1411,80 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+.xm-state-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#xm-language-fr:checked ~ .xm-app .xm-copy-en,
+#xm-language-en:checked ~ .xm-app .xm-copy-fr {
+  display: none !important;
+}
+
+#xm-language-fr:checked ~ .xm-app label[for="xm-language-fr"],
+#xm-language-en:checked ~ .xm-app label[for="xm-language-en"] {
+  background: color-mix(in srgb, var(--xm-accent) 18%, transparent);
+  color: var(--xm-text);
+}
+
+#xm-language-fr:focus-visible ~ .xm-app label[for="xm-language-fr"],
+#xm-language-en:focus-visible ~ .xm-app label[for="xm-language-en"] {
+  outline: 2px solid var(--xm-accent);
+  outline-offset: 3px;
+}
+
+.xm-language-button {
+  cursor: pointer;
+}
+
+.xm-project-browser {
+  position: relative;
+}
+
+.xm-filter-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.xm-filter-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+.xm-project-browser #xm-status-all:checked ~ .xm-filter-panel label[for="xm-status-all"],
+.xm-project-browser #xm-status-done:checked ~ .xm-filter-panel label[for="xm-status-done"],
+.xm-project-browser #xm-status-wip:checked ~ .xm-filter-panel label[for="xm-status-wip"],
+.xm-project-browser #xm-status-abandoned:checked ~ .xm-filter-panel label[for="xm-status-abandoned"],
+.xm-project-browser #xm-theme-all:checked ~ .xm-filter-panel label[for="xm-theme-all"],
+.xm-project-browser #xm-theme-web:checked ~ .xm-filter-panel label[for="xm-theme-web"],
+.xm-project-browser #xm-theme-3d:checked ~ .xm-filter-panel label[for="xm-theme-3d"],
+.xm-project-browser #xm-theme-games:checked ~ .xm-filter-panel label[for="xm-theme-games"] {
+  border-color: color-mix(in srgb, var(--xm-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--xm-accent) 12%, transparent);
+  color: var(--xm-text);
+}
+
+.xm-project-browser #xm-status-done:checked ~ .xm-card-grid .xm-card-slot:not(.is-done),
+.xm-project-browser #xm-status-wip:checked ~ .xm-card-grid .xm-card-slot:not(.is-wip),
+.xm-project-browser #xm-status-abandoned:checked ~ .xm-card-grid .xm-card-slot:not(.is-abandoned),
+.xm-project-browser #xm-theme-web:checked ~ .xm-card-grid .xm-card-slot:not([data-theme="web"]),
+.xm-project-browser #xm-theme-3d:checked ~ .xm-card-grid .xm-card-slot:not([data-theme="3d"]),
+.xm-project-browser #xm-theme-games:checked ~ .xm-card-grid .xm-card-slot:not([data-theme="games"]) {
+  display: none;
+}
+
+.xm-intro-language {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
