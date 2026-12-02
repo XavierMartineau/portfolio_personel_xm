@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d0d12">
+    <meta
+      name="description"
+      content="Portfolio de Xavier Martineau, étudiant en Techniques d’intégration multimédia au Collège Montmorency."
+    >
+    <title>Xavier Martineau — Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <div class="xm-background" aria-hidden="true">
+      <div class="xm-background-grid"></div>
+      <div class="xm-background-glow-cyan"></div>
+      <div class="xm-background-glow-magenta"></div>
+    </div>
+
+    <a class="xm-skip-link" href="#xm-main">Passer au contenu</a>
+
+    <header class="xm-site-header" id="xm-top">
+      <div class="xm-container xm-nav-inner">
+        <a
+          class="xm-brand"
+          href="#xm-hero"
+          aria-label="Xavier Martineau — accueil"
+        >
+          <svg
+            class="xm-svg-logo"
+            viewBox="0 0 64 64"
+            role="img"
+            aria-labelledby="xm-logo-title"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="xm-logo-title">XM — Xavier Martineau</title>
+            <defs>
+              <linearGradient id="xm-grad-logo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#00f3ff"/>
+                <stop offset="1" stop-color="#ff00ea"/>
+              </linearGradient>
+              <filter
+                id="xm-glow-logo"
+                x="-50%"
+                y="-50%"
+                width="200%"
+                height="200%"
+                color-interpolation-filters="sRGB"
+              >
+                <feGaussianBlur stdDeviation="2.5" result="xm-glow-blur"/>
+                <feMerge>
+                  <feMergeNode in="xm-glow-blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <ellipse
+              class="xm-orbit-outer"
+              cx="32"
+              cy="32"
+              rx="27"
+              ry="12"
+              transform="rotate(-35 32 32)"
+              fill="none"
+              stroke="url(#xm-grad-logo)"
+            />
+            <ellipse
+              class="xm-orbit-inner"
+              cx="32"
+              cy="32"
+              rx="21"
+              ry="9"
+              transform="rotate(35 32 32)"
+              fill="none"
+              stroke="url(#xm-grad-logo)"
+            />
+            <path
+              class="xm-svg-core"
+              d="M22 22 42 42M42 22 22 42"
+              fill="none"
+              stroke="url(#xm-grad-logo)"
+              filter="url(#xm-glow-logo)"
+            />
+            <circle class="xm-svg-core" cx="32" cy="32" r="3" fill="url(#xm-grad-logo)"/>
+          </svg>
+          <span class="xm-brand-name">XM</span>
+        </a>
+
+        <button
+          class="xm-btn xm-nav-toggle"
+          id="xm-burger-btn"
+          type="button"
+          aria-label="Ouvrir le menu / Open menu"
+          aria-controls="xm-nav-links"
+          aria-expanded="false"
+        >
+          <span class="xm-nav-toggle-line"></span>
+          <span class="xm-nav-toggle-line"></span>
+          <span class="xm-nav-toggle-line"></span>
+        </button>
+
+        <nav class="xm-nav" aria-label="Navigation principale">
+          <ul class="xm-nav-links" id="xm-nav-links">
+            <li>
+              <a class="xm-nav-link" href="#xm-hero" data-i18n-fr="Accueil" data-i18n-en="Home">Accueil</a>
+            </li>
+            <li>
+              <a class="xm-nav-link" href="#xm-projects" data-i18n-fr="Projets" data-i18n-en="Projects">Projets</a>
+            </li>
+            <li>
+              <a class="xm-nav-link" href="#xm-skills" data-i18n-fr="Compétences" data-i18n-en="Skills">Compétences</a>
+            </li>
+            <li>
+              <a class="xm-nav-link" href="#xm-timeline" data-i18n-fr="Parcours" data-i18n-en="Journey">Parcours</a>
+            </li>
+            <li>
+              <a class="xm-nav-link" href="#xm-contact" data-i18n-fr="Contact" data-i18n-en="Contact">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          class="xm-btn xm-language-toggle"
+          id="xm-lang-toggle"
+          type="button"
+          aria-label="Changer la langue / Switch language"
+        >
+          <span data-i18n-fr="FR" data-i18n-en="EN">FR</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="xm-main" id="xm-main"></main>
+  </body>
+</html>
