@@ -1190,6 +1190,10 @@ button {
   }
 
   .xm-header-wrap {
+    backdrop-filter: none;
+  }
+
+  .xm-header-wrap {
     padding: 12px 0;
   }
 
