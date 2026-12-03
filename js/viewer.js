@@ -60,9 +60,10 @@ function countScene(root) {
  * @param {Object} project      Projet (data/projects.json) ; lit project.model3d.models[0].src
  * @param {Function} onStats    Callback({meshes, textures, triangles}) après chaque chargement
  * @param {Function} onZones    Callback(zones[]) : liste des zones de visite trouvées
+ * @param {Function} onProgress Callback(ratio 0..1) : avancement du téléchargement du .glb
  * @returns {Object} API : load, setMode, goTo, getMode, options, setOption
  */
-export function initViewer(mount, project, onStats, onZones) {
+export function initViewer(mount, project, onStats, onZones, onProgress) {
   // --- Scène, brouillard et caméra ------------------------------------------
   const scene = new Scene();
   // Brouillard sombre : utilisé seulement en vue d'ensemble (retiré en visite)
@@ -290,7 +291,10 @@ export function initViewer(mount, project, onStats, onZones) {
       if (mine !== token) return; // un chargement plus récent a pris la place
       placeObject(gltf.scene, true);
       onDone?.(true);
-    }, undefined, () => {
+    }, (event) => {
+      // Progression du téléchargement (0..1) ; ignorée si la taille est inconnue
+      if (mine === token && event.lengthComputable) onProgress?.(event.loaded / event.total);
+    }, () => {
       // Erreur réseau / décodage : on retombe sur le placeholder
       if (mine !== token) return;
       createPlaceholder();

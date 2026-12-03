@@ -79,10 +79,18 @@
 .xm-dock-grid button::before { content: "○ "; opacity: .6; }
 .xm-dock-grid button.is-active::before { content: "● "; opacity: 1; }
 /* Voile « Chargement du modèle » par-dessus la scène (ne bloque pas la souris) */
-.xm-model-loading { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgba(8, 10, 17, .55); color: #a5f3fc; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; pointer-events: none; }
+.xm-model-loading { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: rgba(8, 10, 17, .7); color: #a5f3fc; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; pointer-events: none; }
+/* Cercle qui tourne + barre de progression du téléchargement */
+.xm-spinner { width: 46px; height: 46px; border: 3px solid rgba(56, 189, 248, .2); border-top-color: #38bdf8; border-radius: 50%; animation: xm-spin .9s linear infinite; }
+.xm-load-bar { width: 220px; height: 4px; background: rgba(148, 163, 184, .2); overflow: hidden; }
+.xm-load-bar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #a855f7); transition: width .2s; }
+@keyframes xm-spin { to { transform: rotate(360deg); } }
+/* Avertissement de lag : en haut, à droite des statistiques, sans toucher au dock */
+.xm-viewer-warning { position: absolute; z-index: 5; top: 16px; left: 210px; right: 300px; margin: 0; padding: 8px 12px; font-size: 12px; line-height: 1.35; color: #fde68a; background: rgba(8, 10, 17, .85); border: 1px solid rgba(251, 191, 36, .4); pointer-events: none; }
 /* Mobile / fenêtre étroite : le dock devient un panneau en bas, l'aide est masquée */
 @media (max-width: 900px) {
   .xm-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 40%; }
   .xm-viewer-hint { display: none; }
   .xm-viewer-stats { top: 12px; left: 12px; width: 170px; }
+  .xm-viewer-warning { top: 12px; left: 194px; right: 12px; font-size: 11px; }
 }

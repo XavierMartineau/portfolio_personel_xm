@@ -1366,6 +1366,7 @@ var viewerMode = "walk";  // "walk" (visite) ou "orbit" (vue d'ensemble)
 var activeZone = null;    // id de la zone sélectionnée
 var activeModel = null;   // src du .glb sélectionné (null = le premier)
 var modelLoading = false; // true pendant le chargement d'un .glb (affiche l'overlay)
+var viewerProgress = 0;   // avancement du téléchargement (0..1) pour la barre de chargement
 
 // Options d'affichage du dock : [clé, libellé FR, libellé EN].
 // La clé correspond à viewerApi.options[clé] (voir viewer.js).
@@ -1423,6 +1424,7 @@ function selectModel(model) {
   if (!viewerApi || model.src === activeModel) return;
   activeModel = model.src;
   modelLoading = true;
+  viewerProgress = 0;
   update();
   viewerApi.load(model.src, () => {
     modelLoading = false;
@@ -1487,7 +1489,16 @@ function Project3DViewer() {
           ]
         }),
         !(project.model3d?.src || project.model3d?.models?.length) && JSX("div", { className: "xm-viewer-placeholder", children: text.placeholder }),
-        modelLoading && JSX("div", { className: "xm-model-loading", children: language === "fr" ? "Chargement du modèle…" : "Loading model…" })
+        // Avertissement de performance, toujours visible sous les statistiques
+        JSX("p", { className: "xm-viewer-warning", children: language === "fr"
+          ? "⚠ Modèle lourd : l'affichage peut ralentir (lag) selon votre ordinateur."
+          : "⚠ Heavy model: performance may lag depending on your computer." }),
+        // Écran de chargement : spinner + pourcentage + barre
+        modelLoading && JSX("div", { className: "xm-model-loading", children: [
+          JSX("div", { className: "xm-spinner" }),
+          JSX("span", { children: (language === "fr" ? "Chargement du modèle… " : "Loading model… ") + (viewerProgress > 0 ? Math.round(viewerProgress * 100) + " %" : "") }),
+          JSX("div", { className: "xm-load-bar", children: JSX("i", { style: { width: `${Math.round(viewerProgress * 100)}%` } }) })
+        ] })
       ]
     })]
   });
@@ -1625,20 +1636,25 @@ try {
   console.error(error);
 }
 
-// Premier rendu dans <div id="root">
+// Premier rendu dans <div id="root">. Sur la page 3D, l'écran de chargement est affiché dès le départ.
+if (route === "/projets/3d") modelLoading = true;
 mount(document.getElementById("root"), Root);
 
 // Sur la page 3D uniquement : import dynamique de viewer.js (three.js est lourd).
-// Le suffixe ?v=6 force le navigateur à recharger le fichier après une modification
+// Le suffixe ?v=7 force le navigateur à recharger le fichier après une modification
 // (à incrémenter, ainsi que dans les HTML, quand on change le code).
 if (route === "/projets/3d") {
   const canvas = document.querySelector(".xm-viewer-canvas");
   const project = projects.find((item) => item.id === new URLSearchParams(location.search).get("id"));
   if (canvas && project) {
-    const { initViewer } = await import("./viewer.js?v=6");
+    const { initViewer } = await import("./viewer.js?v=7");
     viewerApi = initViewer(canvas, project, (stats) => {
       viewerStats = stats;
+      modelLoading = false; // le modèle (ou le placeholder) est prêt
       update();
-    }, onZonesLoaded);
+    }, onZonesLoaded, (ratio) => {
+      viewerProgress = ratio;
+      update();
+    });
   }
 }
