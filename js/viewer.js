@@ -176,6 +176,7 @@ export function initViewer(mount, project, onStats, onZones) {
       roughness: 0.24,
       wireframe: true,
       userData: { keep: true }
+    })), false);
   };
   const loader = new GLTFLoader();
   const draco = new DRACOLoader();

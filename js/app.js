@@ -1511,7 +1511,7 @@ if (route === "/projets/3d") {
   const canvas = document.querySelector(".xm-viewer-canvas");
   const project = projects.find((item) => item.id === new URLSearchParams(location.search).get("id"));
   if (canvas && project) {
-    const { initViewer } = await import("./viewer.js");
+    const { initViewer } = await import("./viewer.js?v=5");
     viewerApi = initViewer(canvas, project, (stats) => {
       viewerStats = stats;
       update();

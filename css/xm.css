@@ -1,5 +1,5 @@
-@import url("fonts.css");
-@import url("project-media.css");
+@import url("fonts.css?v=5");
+@import url("project-media.css?v=5");
 
 
 @layer components;
