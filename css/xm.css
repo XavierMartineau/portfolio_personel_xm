@@ -1160,7 +1160,7 @@
   background: linear-gradient(110deg, #28c4fa0e, #0000 44%), #0f14217a;
   border-top: 1px solid #94a3b81f;
   border-bottom: 1px solid #94a3b81f;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   max-width: 570px;
   margin-top: 28px;
   display: grid;

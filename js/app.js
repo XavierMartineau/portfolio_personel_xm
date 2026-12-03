@@ -75,7 +75,7 @@ var content = {
     heroTitle: "Univers",
     heroAccent: "XM",
     heroText:
-      "Un espace créatif personnel, conçu comme un signal partagé entre amis. Ici, les idées attendent leur moment pour prendre forme.",
+      "Un espace créatif personnel, ici, les idées attendent leur moment pour prendre forme.",
     enter: "Entrer dans l’univers",
     online: "Signal XM actif",
     shortcuts: "Accès rapides",
@@ -111,6 +111,7 @@ var content = {
     comingSoon: "Bientôt disponible",
     mode: "Mode",
     personal: "Personnel",
+    privateMode: "Privé",
     access: "Accès",
     friends: "Privé",
     state: "État",
@@ -215,6 +216,7 @@ var content = {
     comingSoon: "Coming soon",
     mode: "Mode",
     personal: "Personal",
+    privateMode: "Private",
     access: "Access",
     friends: "Friends",
     state: "State",
@@ -823,13 +825,7 @@ function HomePage() {
                   JSX("span", {
                     children: [
                       JSX("small", { children: t.mode }),
-                      JSX("strong", { children: t.personal }),
-                    ],
-                  }),
-                  JSX("span", {
-                    children: [
-                      JSX("small", { children: t.access }),
-                      JSX("strong", { children: t.friends }),
+                      JSX("strong", { children: t.privateMode }),
                     ],
                   }),
                   JSX("span", {
