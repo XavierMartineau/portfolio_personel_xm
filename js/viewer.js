@@ -1,6 +1,6 @@
 import {
-  Box3, DirectionalLight, FogExp2, GridHelper, HemisphereLight, IcosahedronGeometry, Mesh, MeshStandardMaterial,
-  PerspectiveCamera, PointLight, Scene, SRGBColorSpace, Texture, Vector3, WebGLRenderer
+  Box3, DirectionalLight, Euler, FogExp2, GridHelper, HemisphereLight, IcosahedronGeometry, Mesh, MeshStandardMaterial,
+  PerspectiveCamera, PointLight, Quaternion, Scene, SRGBColorSpace, Texture, Vector3, WebGLRenderer
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -24,9 +24,10 @@ function countScene(root) {
   return { meshes, textures: textures.size, triangles: Math.round(triangles) };
 }
 
-export function initViewer(mount, project, onStats) {
+export function initViewer(mount, project, onStats, onZones) {
   const scene = new Scene();
-  scene.fog = new FogExp2(0x080a11, 0.045);
+  const fog = new FogExp2(0x080a11, 0.045);
+  scene.fog = fog;
   const camera = new PerspectiveCamera(42, 1, 0.1, 100);
   camera.position.set(4.2, 2.7, 5.6);
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
@@ -56,17 +57,80 @@ export function initViewer(mount, project, onStats) {
   scene.add(grid);
 
   let current = null;
-  const placeObject = (object) => {
-    if (current) scene.remove(current);
-    current = object;
-    const box = new Box3().setFromObject(object);
-    const size = box.getSize(new Vector3());
-    const center = box.getCenter(new Vector3());
+  let mode = "orbit";
+  let zones = [];
+  const yaw = { v: 0 };
+  const pitch = { v: 0 };
+  const keys = new Set();
+  const EYE = 3.2;
+
+  const applyOrbit = () => {
+    mode = "orbit";
+    controls.enabled = true;
+    scene.fog = fog;
+    grid.visible = true;
+    keyLight.visible = rimLight.visible = true;
+    if (document.pointerLockElement) document.exitPointerLock();
+    if (!current) return;
+    current.object.scale.setScalar(1);
+    current.object.position.set(0, 0, 0);
+    const b = new Box3().setFromObject(current.object);
+    const size = b.getSize(new Vector3());
+    const center = b.getCenter(new Vector3());
     const scale = 3.2 / Math.max(size.x, size.y, size.z, 1);
-    object.scale.setScalar(scale);
-    object.position.sub(center.multiplyScalar(scale));
+    current.object.scale.setScalar(scale);
+    current.object.position.copy(center.multiplyScalar(-scale));
+    camera.near = 0.1;
+    camera.far = 100;
+    camera.updateProjectionMatrix();
+    camera.position.set(4.2, 2.7, 5.6);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  };
+
+  const goToZone = (zone) => {
+    if (!current || !zone) return;
+    mode = "walk";
+    controls.enabled = false;
+    scene.fog = null;
+    grid.visible = false;
+    keyLight.visible = rimLight.visible = false;
+    current.object.scale.setScalar(1);
+    current.object.position.set(0, 0, 0);
+    camera.near = 0.1;
+    camera.far = 800;
+    camera.updateProjectionMatrix();
+    camera.position.set(zone.x, zone.y + EYE, zone.z);
+    yaw.v = zone.yaw;
+    pitch.v = 0;
+  };
+
+  const collectZones = (object) => {
+    object.updateMatrixWorld(true);
+    const list = [];
+    object.traverse((node) => {
+      if (!/^Spawn_/i.test(node.name)) return;
+      const p = node.getWorldPosition(new Vector3());
+      const dir = new Vector3(0, 0, -1).applyQuaternion(node.getWorldQuaternion(new Quaternion()));
+      list.push({
+        id: node.name,
+        label: node.name.replace(/^Spawn_/i, "").replace(/_/g, " "),
+        x: p.x, y: p.y, z: p.z,
+        yaw: Math.atan2(-dir.x, -dir.z)
+      });
+    });
+    return list;
+  };
+
+  const placeObject = (object, walkable) => {
+    if (current) scene.remove(current.object);
+    current = { object };
     scene.add(object);
+    zones = walkable ? collectZones(object) : [];
     onStats(countScene(object));
+    onZones?.(zones);
+    if (zones.length) goToZone(zones[0]);
+    else applyOrbit();
   };
   const createPlaceholder = () => {
     placeObject(new Mesh(new IcosahedronGeometry(1.55, 3), new MeshStandardMaterial({
@@ -76,7 +140,7 @@ export function initViewer(mount, project, onStats) {
       metalness: 0.72,
       roughness: 0.24,
       wireframe: true
-    })));
+    })), false);
   };
   const loader = new GLTFLoader();
   const draco = new DRACOLoader();
@@ -88,7 +152,7 @@ export function initViewer(mount, project, onStats) {
     if (!src) { createPlaceholder(); onDone?.(true); return; }
     loader.load(src, (gltf) => {
       if (mine !== token) return;
-      placeObject(gltf.scene);
+      placeObject(gltf.scene, true);
       onDone?.(true);
     }, undefined, () => {
       if (mine !== token) return;
@@ -96,6 +160,29 @@ export function initViewer(mount, project, onStats) {
       onDone?.(false);
     });
   };
+
+  const canvasEl = renderer.domElement;
+  canvasEl.tabIndex = 0;
+  const look = (dx, dy) => {
+    yaw.v -= dx * 0.0022;
+    pitch.v = Math.max(-1.45, Math.min(1.45, pitch.v - dy * 0.0022));
+  };
+  let dragging = false;
+  canvasEl.addEventListener("pointerdown", () => {
+    if (mode !== "walk") return;
+    dragging = true;
+    canvasEl.focus();
+    canvasEl.requestPointerLock?.();
+  });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  window.addEventListener("pointermove", (event) => {
+    if (mode !== "walk") return;
+    if (document.pointerLockElement === canvasEl || dragging) look(event.movementX, event.movementY);
+  });
+  window.addEventListener("keydown", (event) => { if (mode === "walk") { keys.add(event.code); if (event.code === "Space") event.preventDefault(); } });
+  window.addEventListener("keyup", (event) => keys.delete(event.code));
+  window.addEventListener("blur", () => keys.clear());
+
   const first = project.model3d?.models?.[0]?.src ?? project.model3d?.src;
   loadModel(first ? new URL("../" + first, import.meta.url).href : null);
 
@@ -107,11 +194,35 @@ export function initViewer(mount, project, onStats) {
   };
   new ResizeObserver(resize).observe(mount);
   resize();
-  const render = () => {
-    controls.update();
+
+  const forward = new Vector3();
+  const side = new Vector3();
+  const euler = new Euler(0, 0, 0, "YXZ");
+  let last = performance.now();
+  const render = (now = performance.now()) => {
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    if (mode === "walk") {
+      euler.set(pitch.v, yaw.v, 0);
+      camera.quaternion.setFromEuler(euler);
+      forward.set(-Math.sin(yaw.v), 0, -Math.cos(yaw.v));
+      side.set(Math.cos(yaw.v), 0, -Math.sin(yaw.v));
+      const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 36 : 14) * dt;
+      if (keys.has("KeyW") || keys.has("ArrowUp")) camera.position.addScaledVector(forward, speed);
+      if (keys.has("KeyS") || keys.has("ArrowDown")) camera.position.addScaledVector(forward, -speed);
+      if (keys.has("KeyD") || keys.has("ArrowRight")) camera.position.addScaledVector(side, speed);
+      if (keys.has("KeyA") || keys.has("ArrowLeft")) camera.position.addScaledVector(side, -speed);
+      if (keys.has("Space")) camera.position.y += speed;
+      if (keys.has("KeyC") || keys.has("ControlLeft")) camera.position.y -= speed;
+    } else controls.update();
     renderer.render(scene, camera);
     requestAnimationFrame(render);
   };
   render();
-  return { load: (src, onDone) => loadModel(new URL("../" + src, import.meta.url).href, onDone) };
+  return {
+    load: (src, onDone) => loadModel(new URL("../" + src, import.meta.url).href, onDone),
+    setMode: (next) => { if (next === "orbit") applyOrbit(); else if (zones.length) goToZone(zones[0]); },
+    goTo: (id) => goToZone(zones.find((zone) => zone.id === id)),
+    getMode: () => mode
+  };
 }
