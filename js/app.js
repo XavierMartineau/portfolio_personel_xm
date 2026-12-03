@@ -1271,8 +1271,31 @@ const viewerLabels = {
 };
 var viewerStats = { meshes: 0, textures: 0, triangles: 0 };
 var viewerApi = null;
+var viewerZones = [];
+var viewerMode = "walk";
+var activeZone = null;
 var activeModel = null;
 var modelLoading = false;
+
+function setViewerMode(next) {
+  viewerMode = next;
+  activeZone = null;
+  viewerApi?.setMode(next);
+  update();
+}
+
+function goToZone(zone) {
+  viewerMode = "walk";
+  activeZone = zone.id;
+  viewerApi?.goTo(zone.id);
+  update();
+}
+
+function onZonesLoaded(list) {
+  viewerZones = list;
+  viewerMode = list.length ? "walk" : "orbit";
+  activeZone = list[0]?.id ?? null;
+}
 
 function selectModel(model) {
   if (!viewerApi || model.src === activeModel) return;
@@ -1314,7 +1337,34 @@ function Project3DViewer() {
               JSX("div", { children: [JSX("dt", { children: label }), JSX("dd", { children: viewerStats[key].toLocaleString() })] }))
           })]
         }),
-        JSX("div", { className: "xm-viewer-hint", children: text.hint }),
+        JSX("div", { className: "xm-viewer-hint", children: viewerMode === "walk"
+          ? (language === "fr" ? "Cliquer pour regarder · ZQSD / flèches pour marcher · Espace / C monter-descendre · Maj courir · Échap libérer la souris"
+            : "Click to look · WASD / arrows to move · Space / C up-down · Shift to run · Esc to release mouse")
+          : text.hint }),
+        viewerZones.length > 0 && JSX("aside", {
+          className: "xm-zone-panel",
+          children: [
+            JSX("div", {
+              className: "xm-zone-modes",
+              children: [["walk", language === "fr" ? "Visite" : "Walk"], ["orbit", language === "fr" ? "Vue d'ensemble" : "Overview"]].map(([value, label]) => JSX("button", {
+                type: "button",
+                className: viewerMode === value ? "is-active" : "",
+                onClick: () => setViewerMode(value),
+                children: label
+              }))
+            }),
+            JSX("span", { children: language === "fr" ? "Zones" : "Zones" }),
+            JSX("div", {
+              className: "xm-zone-list",
+              children: viewerZones.map((zone) => JSX("button", {
+                type: "button",
+                className: viewerMode === "walk" && activeZone === zone.id ? "is-active" : "",
+                onClick: () => goToZone(zone),
+                children: zone.label
+              }))
+            })
+          ]
+        }),
         !(project.model3d?.src || project.model3d?.models?.length) && JSX("div", { className: "xm-viewer-placeholder", children: text.placeholder }),
         project.model3d?.models?.length > 1 && JSX("div", {
           className: "xm-model-picker",
@@ -1461,6 +1511,6 @@ if (route === "/projets/3d") {
     viewerApi = initViewer(canvas, project, (stats) => {
       viewerStats = stats;
       update();
-    });
+    }, onZonesLoaded);
   }
 }
