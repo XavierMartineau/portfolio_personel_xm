@@ -50,7 +50,7 @@ var content = {
 		introKicker: "Signal personnel initialisé",
 		introTitle: "Bienvenue dans l’univers XM",
 		introText: "Un espace créatif privé, imaginé par Xavier et partagé avec ses amis.",
-		introEnter: "Explorer tous les projets",
+		introEnter: "Accéder à l’accueil",
 		notFoundKicker: "Signal introuvable",
 		notFoundTitle: "Hors orbite",
 		notFoundText: "Cette fréquence ne mène à aucun espace XM. Le signal a peut-être dérivé ou la route n’existe plus.",
@@ -142,7 +142,7 @@ var content = {
 		introKicker: "Personal signal initialized",
 		introTitle: "Welcome to the XM universe",
 		introText: "A private creative space, imagined by Xavier and shared with friends.",
-		introEnter: "Explore all projects",
+		introEnter: "Go to home",
 		notFoundKicker: "Signal not found",
 		notFoundTitle: "Out of orbit",
 		notFoundText: "This frequency does not lead to any XM space. The signal may have drifted or the route no longer exists.",
@@ -607,7 +607,7 @@ function IntroPage() {
 							JSX("p", { children: t.introText }),
 							JSX(Link, {
 								className: "xm-terminal-enter",
-								to: "/projets",
+								to: "/accueil",
 								children: [
 									JSX("span", { children: ">" }),
 									JSX("strong", { children: t.introEnter }),
@@ -1622,10 +1622,10 @@ window.addEventListener("pointermove", (event) => {
   document.documentElement.style.setProperty("--xm-y", `${event.clientY}px`);
 }, { passive: true });
 
-// Sur l'intro, la touche Entrée mène à la page des projets
+// Sur l'intro, la touche Entrée mène à la page d'accueil
 if (route === "/") {
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") navigate("/projets");
+    if (event.key === "Enter") navigate("/accueil");
   });
 }
 
