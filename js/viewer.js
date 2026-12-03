@@ -63,6 +63,8 @@ export function initViewer(mount, project, onStats, onZones) {
   const pitch = { v: 0 };
   const keys = new Set();
   const EYE = 3.2;
+  // Terrain + dôme du ciel : masqués en vue d'ensemble, sinon ils enferment le modèle
+  const OUTDOOR = "Terrain_Exterieur";
 
   const applyOrbit = () => {
     mode = "orbit";
@@ -72,11 +74,16 @@ export function initViewer(mount, project, onStats, onZones) {
     keyLight.visible = rimLight.visible = true;
     if (document.pointerLockElement) document.exitPointerLock();
     if (!current) return;
+    const sky = current.object.    getObjectByName(OUTDOOR);
+    const skyParent = sky?.parent;
+    skyParent?.remove(sky);
     current.object.scale.setScalar(1);
     current.object.position.set(0, 0, 0);
     const b = new Box3().setFromObject(current.object);
     const size = b.getSize(new Vector3());
     const center = b.getCenter(new Vector3());
+    skyParent?.add(sky);
+    if (sky) sky.visible = false;
     const scale = 3.2 / Math.max(size.x, size.y, size.z, 1);
     current.object.scale.setScalar(scale);
     current.object.position.copy(center.multiplyScalar(-scale));
@@ -97,8 +104,10 @@ export function initViewer(mount, project, onStats, onZones) {
     keyLight.visible = rimLight.visible = false;
     current.object.scale.setScalar(1);
     current.object.position.set(0, 0, 0);
+    const skyNode = current.object.getObjectByName(OUTDOOR);
+    if (skyNode) skyNode.visible = true;
     camera.near = 0.1;
-    camera.far = 800;
+    camera.far = 3000;
     camera.updateProjectionMatrix();
     camera.position.set(zone.x, zone.y + EYE, zone.z);
     yaw.v = zone.yaw;
@@ -127,8 +136,9 @@ export function initViewer(mount, project, onStats, onZones) {
     current = { object };
     scene.add(object);
     zones = walkable ? collectZones(object) : [];
-    onStats(countScene(object));
+    zones.sort((a, b) => (b.id === "Spawn_Cellules_Entree") - (a.id === "Spawn_Cellules_Entree"));
     onZones?.(zones);
+    onStats(countScene(object));
     if (zones.length) goToZone(zones[0]);
     else applyOrbit();
   };
