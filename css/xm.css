@@ -3730,6 +3730,18 @@
   --xm-nav-glow: #28c4fa4d;
 }
 
+.xm-nav a.is-indigo {
+  --xm-nav-color: var(--xm-indigo);
+  --xm-nav-soft: #6d64ff29;
+  --xm-nav-glow: #6d64ff4d;
+}
+
+.xm-nav a.is-teal {
+  --xm-nav-color: var(--xm-teal);
+  --xm-nav-soft: #27dbc529;
+  --xm-nav-glow: #27dbc54d;
+}
+
 .xm-nav a.is-green {
   --xm-nav-color: var(--xm-green);
   --xm-nav-soft: #35e6a126;

@@ -273,7 +273,7 @@ var paths = [
   "/lab",
 ];
 // Couleur d'accent de chaque entrée du menu (classe CSS `is-<ton>`)
-var navTones = ["blue", "blue", "blue", "green", "orange", "red", "violet"];
+var navTones = ["blue", "indigo", "teal", "green", "orange", "red", "violet"];
 // Liste des projets, remplie au démarrage depuis data/projects.json
 var projects = [];
 // true pendant 1,6 s après un clic sur « Copier XM » (affiche « Copié »)
