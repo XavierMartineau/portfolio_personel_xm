@@ -1,4 +1,8 @@
-/* Polices auto-h?berg?es : Space Grotesk, Syne, JetBrains Mono. */
+/* ==========================================================================
+   fonts.css — Polices auto-hébergées (dossier assets/fonts/, aucun CDN)
+   Space Grotesk (texte), Syne (titres), JetBrains Mono (code / étiquettes).
+   font-display: swap = texte visible tout de suite avec une police de secours.
+   ========================================================================== */
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;

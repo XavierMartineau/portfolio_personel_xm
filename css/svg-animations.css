@@ -1,4 +1,9 @@
-/* Animations des SVG (pages « Tous les projets ») */
+/* ==========================================================================
+   svg-animations.css — Animations des SVG (pages « Tous les projets »)
+   Technique : stroke-dasharray / stroke-dashoffset = tracé qui se dessine ou défile.
+   ========================================================================== */
+
+/* --- Logo XM du header ------------------------------------------------------- */
 .xm-logo-mark .xm-logo-frame {
   stroke-dasharray: 120;
   animation: xm-svg-draw 4s ease-in-out infinite alternate;
@@ -16,6 +21,7 @@
   animation: xm-svg-glow 3.6s ease-in-out infinite;
 }
 
+/* --- Flèches des boutons d'action et icône « copier » -------------------------- */
 .xm-card-action svg path,
 .xm-card-action-main svg path {
   stroke-dasharray: 30;
@@ -30,6 +36,9 @@
   animation: xm-svg-draw 3s ease-in-out infinite alternate;
 }
 
+/* --- Images-clés (keyframes) réutilisées ci-dessus ---------------------------------- */
+/* draw : le tracé se dessine ; pulse : respiration ; flow : pointillés qui défilent ;
+   glow : halo cyan/violet ; arrow : flèche qui glisse ; nudge : léger déplacement droite */
 @keyframes xm-svg-draw {
   from { stroke-dashoffset: 60; }
   to { stroke-dashoffset: 0; }
@@ -54,7 +63,8 @@
   50% { transform: translateX(4px); }
 }
 
-/* Orbites SVG animées des cartes « Tous les projets » */
+/* --- Orbites animées dans les grandes cartes du hub « Tous les projets » ------------- */
+/* On retire l'ancien décor :after au profit du SVG d'orbite */
 .xm-portfolio-gateway:after { display: none; }
 .xm-gateway-orbit {
   position: absolute;
@@ -97,6 +107,7 @@
 .xm-portfolio-gateway-action svg { animation: xm-svg-nudge 1.8s ease-in-out infinite; }
 @keyframes xm-orbit-spin { to { transform: rotate(360deg); } }
 
+/* Accessibilité : si l'utilisateur demande moins de mouvement, on coupe toutes les animations SVG */
 @media (prefers-reduced-motion: reduce) {
   .xm-logo-mark, .xm-logo-mark *, .xm-card-action svg, .xm-card-action svg *, .xm-copy-btn svg *,
   .xm-gateway-orbit *, .xm-portfolio-gateway-action svg, .xm-portfolio-gateway-action svg * {

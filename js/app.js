@@ -1,8 +1,39 @@
-/* Portage JS de l'application Figma Make « Portfolio créatif XM ». */
+/*
+ * ============================================================================
+ *  app.js — Application « Portfolio créatif XM » (port JS de Figma Make)
+ * ============================================================================
+ *  Ce fichier contient TOUTES les pages du site. Chaque page HTML (dossier
+ *  html/ + index.html) charge ce même script ; c'est l'attribut data-route du
+ *  <body> qui décide quelle page afficher (voir l'objet `pages` en bas).
+ *
+ *  Organisation du fichier :
+ *    1. Imports du mini-runtime (js/runtime.js : JSX, état, routes, langue)
+ *    2. `content`  : tous les textes FR / EN (traductions)
+ *    3. État global + petits helpers (compteurs, filtres)
+ *    4. Icônes SVG et décor animé (logo, flèches, orbite)
+ *    5. Pages : intro, accueil, hub projets, portfolio, lab, 404
+ *    6. Composants de listes : cartes projet, filtres, pages terminés/en cours/refontes
+ *    7. Page détail d'un projet (photo, web viewer iframe, références)
+ *    8. Visionneuse 3D (dock : modèle, mode, affichage, zones) -> js/viewer.js
+ *    9. Racine (en-tête, navigation, langue) + table des routes
+ *   10. Démarrage : chargement de data/projects.json puis rendu
+ *
+ *  Les données (projets, images, liens) viennent de data/projects.json :
+ *  pour ajouter un projet, on modifie le JSON, pas ce fichier.
+ *
+ *  Syntaxe : `JSX("div", { className, children })` remplace le JSX de React.
+ *  Les enfants sont donnés dans `children` (tableau, texte ou noeud).
+ * ============================================================================
+ */
+
+// --- 1. Imports du mini-runtime ----------------------------------------------
 import {
   Fragment, JSX, Link, assetUrl, href, getLanguage, isActiveRoute, loadProjects, mount, navigate, route, setLanguage, update, useState
 } from "./runtime.js";
 
+// --- 2. Textes (traductions) --------------------------------------------------
+// content[langue][clé] : on lit toujours via `t = content[getLanguage()]`.
+// Pour changer un texte du site, c'est ici. Les clés FR et EN sont identiques.
 var content = {
 	fr: {
 		nav: [
@@ -190,20 +221,32 @@ var content = {
 	}
 };
 
+// --- 3. État global et helpers --------------------------------------------------
+// Routes du menu principal, dans l'ordre d'affichage (même ordre que content.fr.nav)
 var paths = ["/accueil", "/portfolio", "/projets", "/termines", "/en-cours", "/refontes", "/lab"];
+// Couleur d'accent de chaque entrée du menu (classe CSS `is-<ton>`)
 var navTones = ["blue", "blue", "blue", "green", "orange", "red", "violet"];
+// Liste des projets, remplie au démarrage depuis data/projects.json
 var projects = [];
+// true pendant 1,6 s après un clic sur « Copier XM » (affiche « Copié »)
 var copied = false;
+// Compatibilité avec le code issu du build Figma (ne pas supprimer)
 var import_jsx_dev_runtime = { Fragment };
 
+/** Formate un nombre sur 2 chiffres : 3 -> "03". */
 const pad = (value) => String(value).padStart(2, "0");
+/** Nombre de projets d'un statut ("done" | "wip" | "abandoned"), ou total si aucun statut. */
 const count = (status) => pad(status ? projects.filter((project) => project.status === status).length : projects.length);
+/** Contexte de langue passé aux pages : langue, setter et textes traduits. */
 const outletContext = () => {
   const language = getLanguage();
   return { language, setLanguage, t: content[language] };
 };
+/** Projets filtrés par statut. */
 const statusProjects = (status) => projects.filter((project) => project.status === status);
 
+// --- 4. Icônes et décor SVG ------------------------------------------------------
+/** Logo « XM » animé du header (cadre, lettres, axe ; animations dans css/svg-animations.css). */
 function XMLogo() {
 	return JSX("svg", {
 		className: "xm-logo-mark",
@@ -247,6 +290,7 @@ function XMLogo() {
 	});
 }
 
+/** Petite flèche → utilisée dans les boutons et les cartes. */
 function ArrowIcon() {
 	return JSX("svg", {
 		viewBox: "0 0 20 20",
@@ -255,6 +299,7 @@ function ArrowIcon() {
 	});
 }
 
+/** Icône « copier » du bouton Copier XM dans le header. */
 function CopyIcon() {
 	return JSX("svg", {
 		viewBox: "0 0 20 20",
@@ -269,6 +314,7 @@ function CopyIcon() {
 	});
 }
 
+/** Décor SVG central (orbites, anneaux, points) de la page d'introduction et de l'accueil. */
 function OrbitCore() {
 	return JSX("div", {
 		className: "xm-orbital",
@@ -416,6 +462,8 @@ function OrbitCore() {
 	});
 }
 
+// --- 5. Pages principales ---------------------------------------------------------
+/** Page d'intro (index.html, route "/") : message de bienvenue, Entrée = aller aux projets. */
 function IntroPage() {
 	const { language, setLanguage, t } = outletContext();
 		const bootLines = language === "fr" ? [
@@ -590,6 +638,7 @@ function IntroPage() {
 	});
 }
 
+/** Page « Accueil » : titre héro, décor orbital et accès aux sections. */
 function HomePage() {
 	const { language, t } = outletContext();
 	const shortcuts = [
@@ -692,6 +741,12 @@ function HomePage() {
 	});
 }
 
+/**
+ * Barre de filtres par thème (tous / jeux / web ...).
+ * @param {string} active   Thème actuellement sélectionné
+ * @param {Function} onChange Callback(theme) au clic
+ * @param {Object} t        Textes traduits
+ */
 function ThemeFilters({ active, onChange, t }) {
 	const filters = [
 		["all", t.all],
@@ -713,6 +768,7 @@ function ThemeFilters({ active, onChange, t }) {
 	});
 }
 
+/** Hub « Projets » : trois grandes portes (Terminés / En cours / Refontes) avec compteurs et orbites animées. */
 function ProjectHubPage() {
 	const { t } = outletContext();
 	const gateways = [
@@ -820,6 +876,7 @@ function ProjectHubPage() {
 	});
 }
 
+/** Page « Portfolio » : présentation et lien vers le portfolio professionnel (GitHub Pages). */
 function PortfolioPage() {
 	const { t } = outletContext();
 	return JSX("section", {
@@ -883,6 +940,7 @@ function PortfolioPage() {
 	});
 }
 
+/** Page « Lab » : zone d'expérimentation avec emplacements réservés. */
 function LabPage() {
 	const { t } = outletContext();
 	return JSX("div", {
@@ -939,6 +997,7 @@ function LabPage() {
 	});
 }
 
+/** Page 404 (« Hors orbite ») : route inconnue, boutons retour accueil / portfolio. */
 function NotFound() {
 	const { t } = outletContext();
 	return JSX("section", {
@@ -993,6 +1052,8 @@ function NotFound() {
 	});
 }
 
+// --- 6. Composants de listes de projets ----------------------------------------------
+/** Rail vertical décoratif à côté du titre de page (libellé + numéro de section). */
 function PageRail({ label, number }) {
   return JSX("div", {
     className: "xm-page-rail",
@@ -1001,6 +1062,10 @@ function PageRail({ label, number }) {
   });
 }
 
+/**
+ * En-tête de page : sur-titre (kicker), titre, texte et compteur total.
+ * @param {string} className Classe CSS (par défaut xm-page-heading)
+ */
 function PageHeading({ kicker, title, text, total, className = "xm-page-heading" }) {
   return JSX("header", {
     className,
@@ -1012,6 +1077,14 @@ function PageHeading({ kicker, title, text, total, className = "xm-page-heading"
   });
 }
 
+/**
+ * Carte d'un projet : statut, photo (ou emplacement vide), titre, thème,
+ * progression et actions (détail, web viewer, 3D).
+ * @param {Object} project  Entrée de data/projects.json
+ * @param {number} index    Position (affichée « XM / 0N »)
+ * @param {Object} t        Textes traduits
+ * @param {string} language "fr" | "en"
+ */
 function ProjectSlot({ project, index, t, language }) {
   const { status, theme, progress } = project;
   const themeLabel = theme === "games" ? t.games : theme.toUpperCase();
@@ -1089,8 +1162,13 @@ function ProjectSlot({ project, index, t, language }) {
   });
 }
 
+/** Vrai si le projet correspond au thème choisi ("all" = pas de filtre). */
 const matchesTheme = (project, theme) => theme === "all" || project.theme === theme;
 
+/**
+ * Page de liste pour un statut : « done » (Terminés), « wip » (En cours) ou
+ * « abandoned » (Refontes). Le filtre de thème est un useState local.
+ */
 function ProjectsPage({ status }) {
   const { language, t } = outletContext();
   const [theme, setTheme] = useState("all");
@@ -1121,6 +1199,7 @@ function ProjectsPage({ status }) {
   });
 }
 
+/** Page « Tous les projets » : tous les statuts réunis avec filtre par thème. */
 function AllProjectsPage() {
   const { language, t } = outletContext();
   const [theme, setTheme] = useState("all");
@@ -1164,6 +1243,12 @@ function AllProjectsPage() {
   });
 }
 
+// --- 7. Page détail d'un projet ------------------------------------------------------
+/**
+ * Détail d'un projet. L'identifiant vient de l'URL (?id=done-01).
+ * Affiche photo, description, web viewer (iframe `webviewer`), références
+ * (liens GitHub) et le bouton vers la visionneuse 3D si `model3d` existe.
+ */
 function ProjectDetailPage() {
   const { language, t } = outletContext();
   const id = new URLSearchParams(location.search).get("id");
@@ -1259,6 +1344,11 @@ function ProjectDetailPage() {
   });
 }
 
+// --- 8. Visionneuse 3D -----------------------------------------------------------------
+// La scène three.js vit dans js/viewer.js (chargé à la demande, voir la fin du fichier).
+// Ici : l'interface autour (en-tête, statistiques, aide, dock de contrôles).
+
+// Textes propres à la visionneuse
 const viewerLabels = {
   fr: {
     back: "Retour au projet", viewer: "Visualiseur 3D", meshes: "Meshes", textures: "Textures", triangles: "Triangles",
@@ -1269,14 +1359,16 @@ const viewerLabels = {
     hint: "Drag to rotate · Scroll to zoom", placeholder: "No model linked · temporary technical preview"
   }
 };
-var viewerStats = { meshes: 0, textures: 0, triangles: 0 };
-var viewerApi = null;
-var viewerZones = [];
-var viewerMode = "walk";
-var activeZone = null;
-var activeModel = null;
-var modelLoading = false;
+var viewerStats = { meshes: 0, textures: 0, triangles: 0 }; // stats du modèle affiché
+var viewerApi = null;     // API retournée par initViewer (null tant que viewer.js n'est pas chargé)
+var viewerZones = [];     // zones de visite du modèle (noeuds Spawn_* du .glb)
+var viewerMode = "walk";  // "walk" (visite) ou "orbit" (vue d'ensemble)
+var activeZone = null;    // id de la zone sélectionnée
+var activeModel = null;   // src du .glb sélectionné (null = le premier)
+var modelLoading = false; // true pendant le chargement d'un .glb (affiche l'overlay)
 
+// Options d'affichage du dock : [clé, libellé FR, libellé EN].
+// La clé correspond à viewerApi.options[clé] (voir viewer.js).
 var viewerToggles = [
   ["textures", "Textures", "Textures"],
   ["wireframe", "Fil de fer", "Wireframe"],
@@ -1286,19 +1378,23 @@ var viewerToggles = [
   ["grid", "Grille (vue d'ensemble)", "Grid (overview)"]
 ];
 
+/** Inverse une option d'affichage (textures, fil de fer...) puis rafraîchit le dock. */
 function toggleOption(key) {
   viewerApi.setOption(key, !viewerApi.options[key]);
   update();
 }
 
+/** Bouton du dock ; la classe `is-active` met en surbrillance l'état actif. */
 function dockButton(label, active, onClick) {
   return JSX("button", { type: "button", className: active ? "is-active" : "", onClick, children: label });
 }
 
+/** Section du dock : titre + conteneur de boutons (className = disposition CSS). */
 function dockSection(title, className, children) {
   return JSX("section", { className: "xm-dock-section", children: [JSX("h4", { children: title }), JSX("div", { className, children })] });
 }
 
+/** Change de mode : "walk" (visite) ou "orbit" (vue d'ensemble). */
 function setViewerMode(next) {
   viewerMode = next;
   activeZone = null;
@@ -1306,6 +1402,7 @@ function setViewerMode(next) {
   update();
 }
 
+/** Téléporte le visiteur dans une zone et passe en mode visite. */
 function goToZone(zone) {
   viewerMode = "walk";
   activeZone = zone.id;
@@ -1313,12 +1410,15 @@ function goToZone(zone) {
   update();
 }
 
+/** Callback de viewer.js : reçoit la liste des zones après chaque chargement de modèle. */
 function onZonesLoaded(list) {
   viewerZones = list;
+  // Avec des zones on démarre en visite, sinon (placeholder) en vue d'ensemble
   viewerMode = list.length ? "walk" : "orbit";
   activeZone = list[0]?.id ?? null;
 }
 
+/** Charge un autre .glb choisi dans le dock (affiche « Chargement » pendant ce temps). */
 function selectModel(model) {
   if (!viewerApi || model.src === activeModel) return;
   activeModel = model.src;
@@ -1330,6 +1430,14 @@ function selectModel(model) {
   });
 }
 
+/**
+ * Page « Visualiseur 3D » (route /projets/3d?id=...).
+ * Disposition : en-tête, puis la scène avec par-dessus :
+ *   - stats en haut à gauche, aide en bas à gauche,
+ *   - un unique « dock » à droite (Modèle / Mode / Affichage / Zones),
+ * pour que rien ne se chevauche. Le <canvas> est ajouté par viewer.js dans
+ * .xm-viewer-canvas (marqué keepChildren pour que le rendu ne l'efface pas).
+ */
 function Project3DViewer() {
   const language = getLanguage();
   const text = viewerLabels[language];
@@ -1385,10 +1493,16 @@ function Project3DViewer() {
   });
 }
 
+// --- 9. Racine de l'application -----------------------------------------------------------
+/**
+ * Squelette commun à toutes les pages : fond animé, en-tête (logo, menu,
+ * bouton Copier, FR/EN) — masqué sur l'intro — et zone principale `page()`.
+ */
 function Root() {
   const language = getLanguage();
   const t = content[language];
   const isIntro = route === "/";
+  // Copie « XM — <url du site> » dans le presse-papiers (avec repli pour vieux navigateurs)
   const handleCopy = async () => {
     const value = `XM — ${window.location.origin}`;
     try {
@@ -1401,7 +1515,7 @@ function Root() {
       document.execCommand("copy");
       field.remove();
     }
-    copied = true;
+    copied = true; // affiche « Copié » pendant 1,6 s
     update();
     window.setTimeout(() => {
       copied = false;
@@ -1471,6 +1585,7 @@ function Root() {
   });
 }
 
+// Table des routes : valeur de data-route du <body> => fonction qui construit la page
 const pages = {
   "/": IntroPage,
   "/accueil": HomePage,
@@ -1486,32 +1601,41 @@ const pages = {
   "/404": NotFound
 };
 
+/** Construit la page de la route courante (404 si inconnue). */
 const page = () => (pages[route] || NotFound)();
 
+// --- 10. Démarrage ----------------------------------------------------------------------------
+// Halo lumineux qui suit la souris : on publie sa position dans les variables CSS --xm-x / --xm-y
 window.addEventListener("pointermove", (event) => {
   document.documentElement.style.setProperty("--xm-x", `${event.clientX}px`);
   document.documentElement.style.setProperty("--xm-y", `${event.clientY}px`);
 }, { passive: true });
 
+// Sur l'intro, la touche Entrée mène à la page des projets
 if (route === "/") {
   window.addEventListener("keydown", (event) => {
     if (event.key === "Enter") navigate("/projets");
   });
 }
 
+// Chargement des données AVANT le premier rendu (top-level await)
 try {
   projects = await loadProjects();
 } catch (error) {
   console.error(error);
 }
 
+// Premier rendu dans <div id="root">
 mount(document.getElementById("root"), Root);
 
+// Sur la page 3D uniquement : import dynamique de viewer.js (three.js est lourd).
+// Le suffixe ?v=6 force le navigateur à recharger le fichier après une modification
+// (à incrémenter, ainsi que dans les HTML, quand on change le code).
 if (route === "/projets/3d") {
   const canvas = document.querySelector(".xm-viewer-canvas");
   const project = projects.find((item) => item.id === new URLSearchParams(location.search).get("id"));
   if (canvas && project) {
-    const { initViewer } = await import("./viewer.js?v=5");
+    const { initViewer } = await import("./viewer.js?v=6");
     viewerApi = initViewer(canvas, project, (stats) => {
       viewerStats = stats;
       update();

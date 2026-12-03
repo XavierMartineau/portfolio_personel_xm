@@ -1,19 +1,28 @@
-/* Photos de projets et web viewer */
+/* ==========================================================================
+   project-media.css — Photos de projets, web viewer (iframe) et dock 3D
+   Chargé via @import dans xm.css.
+   ========================================================================== */
+
+/* --- Photo d'un projet dans sa carte ---------------------------------------- */
+/* Quand le champ contient une photo : plus de marge, l'image remplit toute la carte */
 .xm-slot-field:has(.xm-slot-photo) { padding: 0; overflow: hidden; }
 .xm-slot-photo {
   position: absolute;
-  inset: 0;
+  inset: 0;                      /* occupe tout le conteneur */
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: cover;             /* recadre sans déformer */
+  object-position: top center;   /* garde le haut de la capture d'écran */
   border-radius: inherit;
   opacity: .92;
   transition: transform .5s ease, opacity .3s ease;
 }
+/* Léger zoom au survol de la carte */
 .xm-card-slot:hover .xm-slot-photo { transform: scale(1.04); opacity: 1; }
+/* Visuel de la page détail quand il contient une photo */
 .xm-detail-visual:has(.xm-slot-photo) { position: relative; overflow: hidden; min-height: 320px; }
 
+/* --- Web viewer : site du projet affiché dans une iframe ---------------------- */
 .xm-web-viewer {
   margin: 28px 0;
   border: 1px solid rgba(148, 163, 184, .2);
@@ -47,21 +56,31 @@
   background: #fff;
 }
 
-/* Viewer 3D : tout est rangé dans un dock à droite, sans chevauchement */
+/* --- Viewer 3D : tout est rangé dans un dock à droite, sans chevauchement ------- */
+/* Statistiques (meshes / textures / triangles) : en haut à gauche */
 .xm-viewer-stats { top: 16px; right: auto; left: 16px; }
+/* Aide aux contrôles : en bas à gauche, jamais sous le dock (320px réservés à droite) */
 .xm-viewer-hint { max-width: calc(100% - 320px); bottom: 16px; left: 16px; }
+/* Dock : colonne à droite (Modèle, Mode, Affichage, Zones), défile si trop long */
 .xm-dock { position: absolute; top: 16px; right: 16px; bottom: 16px; z-index: 6; width: 268px; display: flex; flex-direction: column; gap: 14px; padding: 14px; overflow-y: auto; background: rgba(8, 10, 17, .85); border: 1px solid rgba(56, 189, 248, .3); backdrop-filter: blur(10px); color: #cbd5e1; }
+/* Dock vide (pas encore de modèle) : on le cache */
 .xm-dock:empty { display: none; }
+/* Titre de section du dock */
 .xm-dock-section h4 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #67e8f9; }
+/* Disposition : boutons côte à côte (modèle, mode) ou empilés (affichage, zones) */
 .xm-dock-row { display: flex; gap: 6px; }
 .xm-dock-grid, .xm-dock-list { display: flex; flex-direction: column; gap: 4px; }
+/* Boutons du dock ; `.is-active` = option activée / zone ou mode courant */
 .xm-dock button { cursor: pointer; border: 1px solid rgba(148, 163, 184, .25); background: transparent; color: inherit; font: 600 12px/1.25 inherit; padding: 8px 10px; text-align: left; transition: .2s; }
 .xm-dock-row button { flex: 1; text-align: center; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
 .xm-dock button:hover { border-color: #38bdf8; color: #fff; }
 .xm-dock button.is-active { background: rgba(56, 189, 248, .22); border-color: #38bdf8; color: #fff; }
+/* Pastille ○ (désactivé) / ● (activé) devant chaque option d'affichage */
 .xm-dock-grid button::before { content: "○ "; opacity: .6; }
 .xm-dock-grid button.is-active::before { content: "● "; opacity: 1; }
+/* Voile « Chargement du modèle » par-dessus la scène (ne bloque pas la souris) */
 .xm-model-loading { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgba(8, 10, 17, .55); color: #a5f3fc; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; pointer-events: none; }
+/* Mobile / fenêtre étroite : le dock devient un panneau en bas, l'aide est masquée */
 @media (max-width: 900px) {
   .xm-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 40%; }
   .xm-viewer-hint { display: none; }
