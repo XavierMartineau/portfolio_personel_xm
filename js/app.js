@@ -1277,6 +1277,28 @@ var activeZone = null;
 var activeModel = null;
 var modelLoading = false;
 
+var viewerToggles = [
+  ["textures", "Textures", "Textures"],
+  ["wireframe", "Fil de fer", "Wireframe"],
+  ["lights", "Lumières du modèle", "Model lights"],
+  ["fullbright", "Pleine lumière", "Full bright"],
+  ["outdoor", "Ciel et extérieur", "Sky & outdoors"],
+  ["grid", "Grille (vue d'ensemble)", "Grid (overview)"]
+];
+
+function toggleOption(key) {
+  viewerApi.setOption(key, !viewerApi.options[key]);
+  update();
+}
+
+function dockButton(label, active, onClick) {
+  return JSX("button", { type: "button", className: active ? "is-active" : "", onClick, children: label });
+}
+
+function dockSection(title, className, children) {
+  return JSX("section", { className: "xm-dock-section", children: [JSX("h4", { children: title }), JSX("div", { className, children })] });
+}
+
 function setViewerMode(next) {
   viewerMode = next;
   activeZone = null;
@@ -1341,40 +1363,22 @@ function Project3DViewer() {
           ? (language === "fr" ? "Cliquer pour regarder · ZQSD / flèches pour marcher · Espace / C monter-descendre · Maj courir · Échap libérer la souris"
             : "Click to look · WASD / arrows to move · Space / C up-down · Shift to run · Esc to release mouse")
           : text.hint }),
-        viewerZones.length > 0 && JSX("aside", {
-          className: "xm-zone-panel",
+        JSX("aside", {
+          className: "xm-dock",
           children: [
-            JSX("div", {
-              className: "xm-zone-modes",
-              children: [["walk", language === "fr" ? "Visite" : "Walk"], ["orbit", language === "fr" ? "Vue d'ensemble" : "Overview"]].map(([value, label]) => JSX("button", {
-                type: "button",
-                className: viewerMode === value ? "is-active" : "",
-                onClick: () => setViewerMode(value),
-                children: label
-              }))
-            }),
-            JSX("span", { children: language === "fr" ? "Zones" : "Zones" }),
-            JSX("div", {
-              className: "xm-zone-list",
-              children: viewerZones.map((zone) => JSX("button", {
-                type: "button",
-                className: viewerMode === "walk" && activeZone === zone.id ? "is-active" : "",
-                onClick: () => goToZone(zone),
-                children: zone.label
-              }))
-            })
+            project.model3d?.models?.length > 1 && dockSection(language === "fr" ? "Modèle" : "Model", "xm-dock-row",
+              project.model3d.models.map((model) => dockButton(model.label[language], model.src === (activeModel ?? project.model3d.models[0].src), () => selectModel(model)))),
+            viewerZones.length > 0 && dockSection(language === "fr" ? "Mode" : "Mode", "xm-dock-row", [
+              dockButton(language === "fr" ? "Visite" : "Walk", viewerMode === "walk", () => setViewerMode("walk")),
+              dockButton(language === "fr" ? "Vue d'ensemble" : "Overview", viewerMode === "orbit", () => setViewerMode("orbit"))
+            ]),
+            viewerApi && dockSection(language === "fr" ? "Affichage" : "Display", "xm-dock-grid",
+              viewerToggles.map(([key, fr, en]) => dockButton(language === "fr" ? fr : en, viewerApi.options[key], () => toggleOption(key)))),
+            viewerZones.length > 0 && dockSection("Zones", "xm-dock-list",
+              viewerZones.map((zone) => dockButton(zone.label, viewerMode === "walk" && activeZone === zone.id, () => goToZone(zone))))
           ]
         }),
         !(project.model3d?.src || project.model3d?.models?.length) && JSX("div", { className: "xm-viewer-placeholder", children: text.placeholder }),
-        project.model3d?.models?.length > 1 && JSX("div", {
-          className: "xm-model-picker",
-          children: project.model3d.models.map((model) => JSX("button", {
-            type: "button",
-            className: model.src === (activeModel ?? project.model3d.models[0].src) ? "is-active" : "",
-            onClick: () => selectModel(model),
-            children: model.label[language]
-          }))
-        }),
         modelLoading && JSX("div", { className: "xm-model-loading", children: language === "fr" ? "Chargement du modèle…" : "Loading model…" })
       ]
     })]

@@ -1,5 +1,5 @@
 import {
-  Box3, DirectionalLight, Euler, FogExp2, GridHelper, HemisphereLight, IcosahedronGeometry, Mesh, MeshStandardMaterial,
+  Box3, AmbientLight, DirectionalLight, Euler, FogExp2, GridHelper, HemisphereLight, IcosahedronGeometry, Mesh, MeshStandardMaterial,
   PerspectiveCamera, PointLight, Quaternion, Scene, SRGBColorSpace, Texture, Vector3, WebGLRenderer
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -46,6 +46,8 @@ export function initViewer(mount, project, onStats, onZones) {
   controls.maxDistance = 12;
 
   scene.add(new HemisphereLight(  0xa5f3fc, 0x241044, 2.1));
+  const ambient = new AmbientLight(0xffffff, 0);
+  scene.add(ambient);
     const keyLight = new DirectionalLight(0x38bdf8, 4);
   keyLight.position.set(4, 5, 3);
   scene.add(keyLight);
@@ -65,16 +67,43 @@ export function initViewer(mount, project, onStats, onZones) {
   const EYE = 3.2;
   // Terrain + dôme du ciel : masqués en vue d'ensemble, sinon ils enferment le modèle
   const OUTDOOR = "Terrain_Exterieur";
+  const options = { textures: true, wireframe: false, lights: true, outdoor: true, fullbright: false, grid: true };
+  const savedMaps = new WeakMap();
+  const MAP_KEYS = ["map", "emissiveMap", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "bumpMap", "alphaMap"];
+
+  const applyOptions = () => {
+    const walking = mode === "walk";
+    scene.fog = walking ? null : fog;
+    grid.visible = !walking && options.grid;
+    keyLight.visible = rimLight.visible = !walking;
+    ambient.intensity = options.fullbright ? 2.4 : 0;
+    if (!current) return;
+    const outdoor = current.object.getObjectByName(OUTDOOR);
+    if (outdoor) outdoor.visible = walking && options.outdoor;
+    current.object.traverse((node) => {
+      if (node.isLight) node.visible = options.lights;
+      if (!node.isMesh) return;
+      (Array.isArray(node.material) ? node.material : [node.material]).forEach((material) => {
+        if (!material || material.userData?.keep) return;
+        if (!savedMaps.has(material)) savedMaps.set(material, Object.fromEntries(MAP_KEYS.map((key) => [key, material[key]])));
+        const saved = savedMaps.get(material);
+        let changed = false;
+        MAP_KEYS.forEach((key) => {
+          const next = options.textures ? saved[key] : null;
+          if (key in material && material[key] !== next) { material[key] = next; changed = true; }
+        });
+        if ("wireframe" in material && material.wireframe !== options.wireframe) { material.wireframe = options.wireframe; changed = true; }
+        if (changed) material.needsUpdate = true;
+      });
+    });
+  };
 
   const applyOrbit = () => {
     mode = "orbit";
     controls.enabled = true;
-    scene.fog = fog;
-    grid.visible = true;
-    keyLight.visible = rimLight.visible = true;
     if (document.pointerLockElement) document.exitPointerLock();
     if (!current) return;
-    const sky = current.object.    getObjectByName(OUTDOOR);
+    const sky = current.object.getObjectByName(OUTDOOR);
     const skyParent = sky?.parent;
     skyParent?.remove(sky);
     current.object.scale.setScalar(1);
@@ -83,7 +112,6 @@ export function initViewer(mount, project, onStats, onZones) {
     const size = b.getSize(new Vector3());
     const center = b.getCenter(new Vector3());
     skyParent?.add(sky);
-    if (sky) sky.visible = false;
     const scale = 3.2 / Math.max(size.x, size.y, size.z, 1);
     current.object.scale.setScalar(scale);
     current.object.position.copy(center.multiplyScalar(-scale));
@@ -93,25 +121,22 @@ export function initViewer(mount, project, onStats, onZones) {
     camera.position.set(4.2, 2.7, 5.6);
     controls.target.set(0, 0, 0);
     controls.update();
+    applyOptions();
   };
 
   const goToZone = (zone) => {
     if (!current || !zone) return;
     mode = "walk";
     controls.enabled = false;
-    scene.fog = null;
-    grid.visible = false;
-    keyLight.visible = rimLight.visible = false;
     current.object.scale.setScalar(1);
     current.object.position.set(0, 0, 0);
-    const skyNode = current.object.getObjectByName(OUTDOOR);
-    if (skyNode) skyNode.visible = true;
     camera.near = 0.1;
     camera.far = 3000;
     camera.updateProjectionMatrix();
     camera.position.set(zone.x, zone.y + EYE, zone.z);
     yaw.v = zone.yaw;
     pitch.v = 0;
+    applyOptions();
   };
 
   const collectZones = (object) => {
@@ -149,8 +174,8 @@ export function initViewer(mount, project, onStats, onZones) {
       emissiveIntensity: 0.8,
       metalness: 0.72,
       roughness: 0.24,
-      wireframe: true
-    })), false);
+      wireframe: true,
+      userData: { keep: true }
   };
   const loader = new GLTFLoader();
   const draco = new DRACOLoader();
@@ -233,6 +258,8 @@ export function initViewer(mount, project, onStats, onZones) {
     load: (src, onDone) => loadModel(new URL("../" + src, import.meta.url).href, onDone),
     setMode: (next) => { if (next === "orbit") applyOrbit(); else if (zones.length) goToZone(zones[0]); },
     goTo: (id) => goToZone(zones.find((zone) => zone.id === id)),
-    getMode: () => mode
+    getMode: () => mode,
+    options,
+    setOption: (key, value) => { options[key] = value; applyOptions(); }
   };
 }
