@@ -1,47 +1,79 @@
 [
   {
     "id": "done-01",
-    "slot": "DONE 01",
+    "slot": "Slot 01",
     "status": "done",
     "theme": "web",
     "progress": null,
-    "title": { "fr": "Emplacement terminé 01", "en": "Completed slot 01" },
-    "description": { "fr": "Un espace prêt à accueillir une création terminée.", "en": "A space ready to hold a completed creation." },
+    "title": {
+      "fr": "Slot 01",
+      "en": "Slot 01"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir un futur projet terminé.",
+      "en": "An empty space ready for a future completed project."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "done-02",
-    "slot": "DONE 02",
+    "slot": "Slot 02",
     "status": "done",
     "theme": "3d",
     "progress": null,
-    "title": { "fr": "Emplacement terminé 02", "en": "Completed slot 02" },
-    "description": { "fr": "Un espace prêt à accueillir une création terminée.", "en": "A space ready to hold a completed creation." },
+    "title": {
+      "fr": "Slot 02",
+      "en": "Slot 02"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir un futur projet terminé.",
+      "en": "An empty space ready for a future completed project."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "done-03",
-    "slot": "DONE 03",
+    "slot": "Slot 03",
     "status": "done",
     "theme": "games",
     "progress": null,
-    "title": { "fr": "Emplacement terminé 03", "en": "Completed slot 03" },
-    "description": { "fr": "Un espace prêt à accueillir une création terminée.", "en": "A space ready to hold a completed creation." },
+    "title": {
+      "fr": "Slot 03",
+      "en": "Slot 03"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir un futur projet terminé.",
+      "en": "An empty space ready for a future completed project."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "done-04",
-    "slot": "DONE 04",
+    "slot": "Slot 04",
     "status": "done",
     "theme": "web",
     "progress": null,
-    "title": { "fr": "Emplacement terminé 04", "en": "Completed slot 04" },
-    "description": { "fr": "Un espace prêt à accueillir une création terminée.", "en": "A space ready to hold a completed creation." },
+    "title": {
+      "fr": "Slot 04",
+      "en": "Slot 04"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir un futur projet terminé.",
+      "en": "An empty space ready for a future completed project."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "wip-01",
@@ -49,86 +81,150 @@
     "status": "wip",
     "theme": "web",
     "progress": 28,
-    "title": { "fr": "Emplacement en cours 01", "en": "Work in progress 01" },
-    "description": { "fr": "Un espace évolutif pour une idée en construction.", "en": "An evolving space for an idea in progress." },
+    "title": {
+      "fr": "WIP 01",
+      "en": "WIP 01"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir une future idée en cours.",
+      "en": "An empty space ready for a future work in progress."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "wip-02",
     "slot": "WIP 02",
     "status": "wip",
     "theme": "3d",
-    "progress": 54,
-    "title": { "fr": "Emplacement en cours 02", "en": "Work in progress 02" },
-    "description": { "fr": "Un espace évolutif pour une idée en construction.", "en": "An evolving space for an idea in progress." },
+    "progress": 46,
+    "title": {
+      "fr": "WIP 02",
+      "en": "WIP 02"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir une future idée en cours.",
+      "en": "An empty space ready for a future work in progress."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "wip-03",
     "slot": "WIP 03",
     "status": "wip",
     "theme": "games",
-    "progress": 76,
-    "title": { "fr": "Emplacement en cours 03", "en": "Work in progress 03" },
-    "description": { "fr": "Un espace évolutif pour une idée en construction.", "en": "An evolving space for an idea in progress." },
+    "progress": 63,
+    "title": {
+      "fr": "WIP 03",
+      "en": "WIP 03"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir une future idée en cours.",
+      "en": "An empty space ready for a future work in progress."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "wip-04",
     "slot": "WIP 04",
     "status": "wip",
     "theme": "web",
-    "progress": 42,
-    "title": { "fr": "Emplacement en cours 04", "en": "Work in progress 04" },
-    "description": { "fr": "Un espace évolutif pour une idée en construction.", "en": "An evolving space for an idea in progress." },
+    "progress": 81,
+    "title": {
+      "fr": "WIP 04",
+      "en": "WIP 04"
+    },
+    "description": {
+      "fr": "Un espace vide prêt à accueillir une future idée en cours.",
+      "en": "An empty space ready for a future work in progress."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "abandoned-01",
-    "slot": "REDESIGN 01",
+    "slot": "Refonte 01",
     "status": "abandoned",
     "theme": "web",
     "progress": null,
-    "title": { "fr": "Emplacement à repenser 01", "en": "Redesign slot 01" },
-    "description": { "fr": "Un concept en attente d’une nouvelle direction.", "en": "A concept waiting for a new direction." },
+    "title": {
+      "fr": "Refonte 01",
+      "en": "Redesign 01"
+    },
+    "description": {
+      "fr": "Un espace rouge pour un concept à réimaginer, reconstruire ou transformer.",
+      "en": "A red space for a concept to reimagine, rebuild or transform."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "abandoned-02",
-    "slot": "REDESIGN 02",
+    "slot": "Refonte 02",
     "status": "abandoned",
     "theme": "3d",
     "progress": null,
-    "title": { "fr": "Emplacement à repenser 02", "en": "Redesign slot 02" },
-    "description": { "fr": "Un concept en attente d’une nouvelle direction.", "en": "A concept waiting for a new direction." },
+    "title": {
+      "fr": "Refonte 02",
+      "en": "Redesign 02"
+    },
+    "description": {
+      "fr": "Un espace rouge pour un concept à réimaginer, reconstruire ou transformer.",
+      "en": "A red space for a concept to reimagine, rebuild or transform."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "abandoned-03",
-    "slot": "REDESIGN 03",
+    "slot": "Refonte 03",
     "status": "abandoned",
     "theme": "games",
     "progress": null,
-    "title": { "fr": "Emplacement à repenser 03", "en": "Redesign slot 03" },
-    "description": { "fr": "Un concept en attente d’une nouvelle direction.", "en": "A concept waiting for a new direction." },
+    "title": {
+      "fr": "Refonte 03",
+      "en": "Redesign 03"
+    },
+    "description": {
+      "fr": "Un espace rouge pour un concept à réimaginer, reconstruire ou transformer.",
+      "en": "A red space for a concept to reimagine, rebuild or transform."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   },
   {
     "id": "abandoned-04",
-    "slot": "REDESIGN 04",
+    "slot": "Refonte 04",
     "status": "abandoned",
     "theme": "web",
     "progress": null,
-    "title": { "fr": "Emplacement à repenser 04", "en": "Redesign slot 04" },
-    "description": { "fr": "Un concept en attente d’une nouvelle direction.", "en": "A concept waiting for a new direction." },
+    "title": {
+      "fr": "Refonte 04",
+      "en": "Redesign 04"
+    },
+    "description": {
+      "fr": "Un espace rouge pour un concept à réimaginer, reconstruire ou transformer.",
+      "en": "A red space for a concept to reimagine, rebuild or transform."
+    },
     "references": [],
-    "model3d": { "src": null }
+    "model3d": {
+      "src": null
+    }
   }
 ]
