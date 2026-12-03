@@ -117,7 +117,11 @@
       }
     ],
     "model3d": {
-      "src": null
+      "src": null,
+      "models": [
+        { "src": "assets/models/last-refuge/hall_principal.glb", "label": { "fr": "Hall principal", "en": "Main hall" } },
+        { "src": "assets/models/last-refuge/arene_finale.glb", "label": { "fr": "Arène finale", "en": "Final arena" } }
+      ]
     },
     "image": "assets/images/projects/last-refuge.png",
     "webviewer": "https://xaviermartineau.github.io/Last_Refuge-XM/"

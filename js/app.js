@@ -1270,6 +1270,20 @@ const viewerLabels = {
   }
 };
 var viewerStats = { meshes: 0, textures: 0, triangles: 0 };
+var viewerApi = null;
+var activeModel = null;
+var modelLoading = false;
+
+function selectModel(model) {
+  if (!viewerApi || model.src === activeModel) return;
+  activeModel = model.src;
+  modelLoading = true;
+  update();
+  viewerApi.load(model.src, () => {
+    modelLoading = false;
+    update();
+  });
+}
 
 function Project3DViewer() {
   const language = getLanguage();
@@ -1301,7 +1315,17 @@ function Project3DViewer() {
           })]
         }),
         JSX("div", { className: "xm-viewer-hint", children: text.hint }),
-        !project.model3d?.src && JSX("div", { className: "xm-viewer-placeholder", children: text.placeholder })
+        !(project.model3d?.src || project.model3d?.models?.length) && JSX("div", { className: "xm-viewer-placeholder", children: text.placeholder }),
+        project.model3d?.models?.length > 1 && JSX("div", {
+          className: "xm-model-picker",
+          children: project.model3d.models.map((model) => JSX("button", {
+            type: "button",
+            className: model.src === (activeModel ?? project.model3d.models[0].src) ? "is-active" : "",
+            onClick: () => selectModel(model),
+            children: model.label[language]
+          }))
+        }),
+        modelLoading && JSX("div", { className: "xm-model-loading", children: language === "fr" ? "Chargement du modèle…" : "Loading model…" })
       ]
     })]
   });
@@ -1434,7 +1458,7 @@ if (route === "/projets/3d") {
   const project = projects.find((item) => item.id === new URLSearchParams(location.search).get("id"));
   if (canvas && project) {
     const { initViewer } = await import("./viewer.js");
-    initViewer(canvas, project, (stats) => {
+    viewerApi = initViewer(canvas, project, (stats) => {
       viewerStats = stats;
       update();
     });

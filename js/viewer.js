@@ -4,6 +4,7 @@ import {
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
 function countScene(root) {
   let meshes = 0;
@@ -78,6 +79,9 @@ export function initViewer(mount, project, onStats) {
     })));
   };
   const loader = new GLTFLoader();
+  const draco = new DRACOLoader();
+  draco.setDecoderPath(new URL("./vendor/three/addons/libs/draco/", import.meta.url).href);
+  loader.setDRACOLoader(draco);
   let token = 0;
   const loadModel = (src, onDone) => {
     const mine = ++token;
