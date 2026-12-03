@@ -3,58 +3,79 @@
     "id": "done-01",
     "slot": "Slot 01",
     "status": "done",
-    "theme": "web",
+    "theme": "games",
     "progress": null,
     "title": {
-      "fr": "Slot 01",
-      "en": "Slot 01"
+      "fr": "ECHOES — Fragments of Reality",
+      "en": "ECHOES — Fragments of Reality"
     },
     "description": {
-      "fr": "Un espace vide prêt à accueillir un futur projet terminé.",
-      "en": "An empty space ready for a future completed project."
+      "fr": "Intelligence consciente fragmentée : le monde est brisé, les dimensions se fracturent et la seule voix qui reste est celle d’ECHO.",
+      "en": "A fragmented conscious intelligence: the world is broken, dimensions fracture and the only voice left is ECHO’s."
     },
-    "references": [],
+    "references": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/XavierMartineau/ECHOES-Fragments-of-Reality-XM"
+      }
+    ],
     "model3d": {
       "src": null
-    }
+    },
+    "image": "assets/images/projects/echoes.png",
+    "webviewer": "https://xaviermartineau.github.io/ECHOES-Fragments-of-Reality-XM/"
   },
   {
     "id": "done-02",
     "slot": "Slot 02",
     "status": "done",
-    "theme": "3d",
+    "theme": "web",
     "progress": null,
     "title": {
-      "fr": "Slot 02",
-      "en": "Slot 02"
+      "fr": "La Maison Xavier",
+      "en": "La Maison Xavier"
     },
     "description": {
-      "fr": "Un espace vide prêt à accueillir un futur projet terminé.",
-      "en": "An empty space ready for a future completed project."
+      "fr": "Une histoire interactive bilingue : une porte, deux langues, une maison pleine de secrets.",
+      "en": "A bilingual interactive story: one door, two languages, a house full of secrets."
     },
-    "references": [],
+    "references": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/XavierMartineau/La_Maison_xavier"
+      }
+    ],
     "model3d": {
       "src": null
-    }
+    },
+    "image": "assets/images/projects/la-maison.png",
+    "webviewer": "https://xaviermartineau.github.io/La_Maison_xavier/"
   },
   {
     "id": "done-03",
     "slot": "Slot 03",
     "status": "done",
-    "theme": "games",
+    "theme": "web",
     "progress": null,
     "title": {
-      "fr": "Slot 03",
-      "en": "Slot 03"
+      "fr": "Atelier chromatique",
+      "en": "Atelier chromatique"
     },
     "description": {
-      "fr": "Un espace vide prêt à accueillir un futur projet terminé.",
-      "en": "An empty space ready for a future completed project."
+      "fr": "Projet terminé : Atelier chromatique.",
+      "en": "Completed project: Atelier chromatique."
     },
-    "references": [],
+    "references": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/XavierMartineau/Atelier-chromatique-XM"
+      }
+    ],
     "model3d": {
       "src": null
-    }
+    },
+    "image": "assets/images/projects/atelier-chromatique.png",
+    "webviewer": "https://xaviermartineau.github.io/Atelier-chromatique-XM/"
   },
   {
     "id": "done-04",
@@ -79,20 +100,27 @@
     "id": "wip-01",
     "slot": "WIP 01",
     "status": "wip",
-    "theme": "web",
+    "theme": "games",
     "progress": 28,
     "title": {
-      "fr": "WIP 01",
-      "en": "WIP 01"
+      "fr": "Last Refuge",
+      "en": "Last Refuge"
     },
     "description": {
-      "fr": "Un espace vide prêt à accueillir une future idée en cours.",
-      "en": "An empty space ready for a future work in progress."
+      "fr": "Escape room point & click dans un pénitencier militaire infecté : fouillez, crochetez, survivez.",
+      "en": "Point & click escape room in an infected military prison: search, lockpick, survive."
     },
-    "references": [],
+    "references": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/XavierMartineau/Last_Refuge-XM"
+      }
+    ],
     "model3d": {
       "src": null
-    }
+    },
+    "image": "assets/images/projects/last-refuge.png",
+    "webviewer": "https://xaviermartineau.github.io/Last_Refuge-XM/"
   },
   {
     "id": "wip-02",
@@ -158,14 +186,19 @@
     "theme": "web",
     "progress": null,
     "title": {
-      "fr": "Refonte 01",
-      "en": "Redesign 01"
+      "fr": "Martineau Xavier — TP4",
+      "en": "Martineau Xavier — TP4"
     },
     "description": {
-      "fr": "Un espace rouge pour un concept à réimaginer, reconstruire ou transformer.",
-      "en": "A red space for a concept to reimagine, rebuild or transform."
+      "fr": "Projet à réimaginer, reconstruire ou transformer.",
+      "en": "A project to reimagine, rebuild or transform."
     },
-    "references": [],
+    "references": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/XavierMartineau/martineau_xavier_Tp4"
+      }
+    ],
     "model3d": {
       "src": null
     }

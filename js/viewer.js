@@ -54,7 +54,10 @@ export function initViewer(mount, project, onStats) {
   grid.position.y = -1.65;
   scene.add(grid);
 
+  let current = null;
   const placeObject = (object) => {
+    if (current) scene.remove(current);
+    current = object;
     const box = new Box3().setFromObject(object);
     const size = box.getSize(new Vector3());
     const center = box.getCenter(new Vector3());
@@ -74,8 +77,23 @@ export function initViewer(mount, project, onStats) {
       wireframe: true
     })));
   };
-  if (project.model3d?.src) new GLTFLoader().load(project.model3d.src, (gltf) => placeObject(gltf.scene), undefined, createPlaceholder);
-  else createPlaceholder();
+  const loader = new GLTFLoader();
+  let token = 0;
+  const loadModel = (src, onDone) => {
+    const mine = ++token;
+    if (!src) { createPlaceholder(); onDone?.(true); return; }
+    loader.load(src, (gltf) => {
+      if (mine !== token) return;
+      placeObject(gltf.scene);
+      onDone?.(true);
+    }, undefined, () => {
+      if (mine !== token) return;
+      createPlaceholder();
+      onDone?.(false);
+    });
+  };
+  const first = project.model3d?.models?.[0]?.src ?? project.model3d?.src;
+  loadModel(first ? new URL("../" + first, import.meta.url).href : null);
 
   const resize = () => {
     const { clientWidth, clientHeight } = mount;
@@ -91,4 +109,5 @@ export function initViewer(mount, project, onStats) {
     requestAnimationFrame(render);
   };
   render();
+  return { load: (src, onDone) => loadModel(new URL("../" + src, import.meta.url).href, onDone) };
 }

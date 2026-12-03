@@ -1,6 +1,6 @@
 /* Portage JS de l'application Figma Make « Portfolio créatif XM ». */
 import {
-  Fragment, JSX, Link, href, getLanguage, isActiveRoute, loadProjects, mount, navigate, route, setLanguage, update, useState
+  Fragment, JSX, Link, assetUrl, href, getLanguage, isActiveRoute, loadProjects, mount, navigate, route, setLanguage, update, useState
 } from "./runtime.js";
 
 var content = {
@@ -863,8 +863,11 @@ function PortfolioPage() {
 						] }),
 						JSX("strong", { children: [t.portfolioExplore, JSX(ArrowIcon, {})] })
 					]
-				}), JSX("article", {
-					className: "xm-portfolio-choice is-professional is-disabled",
+				}), JSX("a", {
+					className: "xm-portfolio-choice is-professional",
+					href: "https://xaviermartineau.github.io/portfolio-xavier-martineau/",
+					target: "_blank",
+					rel: "noreferrer",
 					children: [
 						JSX("span", { children: "02 / PRO" }),
 						JSX("div", { children: [
@@ -872,7 +875,7 @@ function PortfolioPage() {
 							JSX("h2", { children: t.portfolioProfessional }),
 							JSX("p", { children: t.portfolioProfessionalText })
 						] }),
-						JSX("strong", { children: t.comingSoon })
+						JSX("strong", { children: [t.portfolioExplore, JSX(ArrowIcon, {})] })
 					]
 				})]
 			})
@@ -1034,8 +1037,10 @@ function ProjectSlot({ project, index, t, language }) {
           JSX("span", { className: "xm-slot-corner is-bl" }),
           JSX("span", { className: "xm-slot-corner is-br" }),
           JSX("span", { className: "xm-slot-scan" }),
-          JSX("div", { className: "xm-slot-target", children: [JSX("i", {}), JSX("i", {}), JSX("span", { children: "+" })] }),
-          JSX("small", { children: t.available })
+          project.image ? JSX("img", { className: "xm-slot-photo", src: assetUrl(project.image), alt: project.title[language], loading: "lazy" }) : [
+            JSX("div", { className: "xm-slot-target", children: [JSX("i", {}), JSX("i", {}), JSX("span", { children: "+" })] }),
+            JSX("small", { children: t.available })
+          ]
         ]
       }),
       JSX("div", {
@@ -1202,8 +1207,10 @@ function ProjectDetailPage() {
             JSX("span", { className: "xm-slot-corner is-tr" }),
             JSX("span", { className: "xm-slot-corner is-bl" }),
             JSX("span", { className: "xm-slot-corner is-br" }),
-            JSX("div", { className: "xm-slot-target", children: [JSX("i", {}), JSX("i", {}), JSX("span", { children: "+" })] }),
-            JSX("small", { children: t.projectContent })
+            project.image ? JSX("img", { className: "xm-slot-photo", src: assetUrl(project.image), alt: project.title[language] }) : [
+              JSX("div", { className: "xm-slot-target", children: [JSX("i", {}), JSX("i", {}), JSX("span", { children: "+" })] }),
+              JSX("small", { children: t.projectContent })
+            ]
           ]
         }), JSX("div", {
           className: "xm-detail-empty",
@@ -1214,6 +1221,19 @@ function ProjectDetailPage() {
             JSX("code", { children: "data/projects.json" })
           ]
         })]
+      }),
+      project.webviewer && JSX("section", {
+        id: "webviewer",
+        className: "xm-web-viewer",
+        children: [
+          JSX("header", {
+            children: [
+              JSX("span", { children: ["XM / WEB VIEWER"] }),
+              JSX("a", { href: project.webviewer, target: "_blank", rel: "noreferrer", children: [language === "fr" ? "Ouvrir dans un onglet" : "Open in a tab", JSX(ArrowIcon, {})] })
+            ]
+          }),
+          JSX("iframe", { src: project.webviewer, title: project.title[language], loading: "lazy", allowfullscreen: true })
+        ]
       }),
       JSX("section", {
         id: "references",

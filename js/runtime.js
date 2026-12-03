@@ -184,3 +184,5 @@ export async function loadProjects() {
   if (!response.ok) throw new Error("Project data unavailable");
   return response.json();
 }
+
+export const assetUrl = (path) => new URL("../" + path, import.meta.url).href;
