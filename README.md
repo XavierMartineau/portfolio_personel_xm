@@ -5,13 +5,7 @@ Le design reproduit le projet Figma Make « Portfolio créatif XM ».
 
 ## Lancer le site
 
-Le site doit être servi en HTTP (le `file://` bloque le JSON et les modules ES) :
-
-```bash
-python -m http.server 8000
-```
-
-Puis ouvrir http://localhost:8000/.
+Ouvrir le lien
 
 ## Structure
 
