@@ -54,8 +54,52 @@
   50% { transform: translateX(4px); }
 }
 
+/* Orbites SVG animées des cartes « Tous les projets » */
+.xm-portfolio-gateway:after { display: none; }
+.xm-gateway-orbit {
+  position: absolute;
+  right: -12%;
+  bottom: -46%;
+  width: 260px;
+  height: 260px;
+  color: var(--gateway-color);
+  pointer-events: none;
+  overflow: visible;
+  transition: transform .42s var(--xm-ease);
+}
+.xm-portfolio-gateway:hover .xm-gateway-orbit { transform: scale(1.06) rotate(-6deg); }
+.xm-orbit-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: .22;
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  animation: xm-svg-flow 3s linear infinite;
+}
+.xm-orbit-ring.is-inner { animation-direction: reverse; stroke-opacity: .16; }
+.xm-orbit-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: .7;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.xm-orbit-dot { fill: currentColor; filter: drop-shadow(0 0 5px currentColor); }
+.xm-orbit-spin {
+  transform-origin: 100px 100px;
+  animation: xm-orbit-spin 14s linear infinite;
+}
+.xm-orbit-spin.is-reverse { animation-duration: 9s; animation-direction: reverse; }
+.xm-portfolio-gateway-action svg path {
+  stroke-dasharray: 30;
+  animation: xm-svg-arrow 1.8s ease-in-out infinite;
+}
+.xm-portfolio-gateway-action svg { animation: xm-svg-nudge 1.8s ease-in-out infinite; }
+@keyframes xm-orbit-spin { to { transform: rotate(360deg); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .xm-logo-mark, .xm-logo-mark *, .xm-card-action svg, .xm-card-action svg *, .xm-copy-btn svg * {
+  .xm-logo-mark, .xm-logo-mark *, .xm-card-action svg, .xm-card-action svg *, .xm-copy-btn svg *,
+  .xm-gateway-orbit *, .xm-portfolio-gateway-action svg, .xm-portfolio-gateway-action svg * {
     animation: none !important;
   }
 }

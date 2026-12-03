@@ -795,6 +795,24 @@ function ProjectHubPage() {
 							className: "xm-portfolio-gateway-action",
 							children: [JSX("span", { children: t.portfolioExplore }), JSX(ArrowIcon, {})]
 						})
+					,
+						JSX("svg", {
+							className: "xm-gateway-orbit",
+							viewBox: "0 0 200 200",
+							"aria-hidden": "true",
+							children: [
+								JSX("circle", { className: "xm-orbit-ring", cx: "100", cy: "100", r: "88" }),
+								JSX("circle", { className: "xm-orbit-ring is-inner", cx: "100", cy: "100", r: "58" }),
+								JSX("g", { className: "xm-orbit-spin", children: [
+									JSX("path", { className: "xm-orbit-arc", d: "M100 12a88 88 0 0 1 76 44" }),
+									JSX("circle", { className: "xm-orbit-dot", cx: "100", cy: "12", r: "5" })
+								] }),
+								JSX("g", { className: "xm-orbit-spin is-reverse", children: [
+									JSX("path", { className: "xm-orbit-arc", d: "M100 42a58 58 0 0 0-50 29" }),
+									JSX("circle", { className: "xm-orbit-dot", cx: "100", cy: "42", r: "3.5" })
+								] })
+							]
+						})
 					]
 				}, gateway.path))
 			})
