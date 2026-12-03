@@ -1,0 +1,61 @@
+/* Animations des SVG (pages « Tous les projets ») */
+.xm-logo-mark .xm-logo-frame {
+  stroke-dasharray: 120;
+  animation: xm-svg-draw 4s ease-in-out infinite alternate;
+}
+.xm-logo-mark .xm-logo-type {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xm-svg-pulse 3s ease-in-out infinite;
+}
+.xm-logo-mark .xm-logo-axis {
+  stroke-dasharray: 4 6;
+  animation: xm-svg-flow 2.4s linear infinite;
+}
+.xm-logo-mark {
+  animation: xm-svg-glow 3.6s ease-in-out infinite;
+}
+
+.xm-card-action svg path,
+.xm-card-action-main svg path {
+  stroke-dasharray: 30;
+  animation: xm-svg-arrow 1.8s ease-in-out infinite;
+}
+.xm-card-action-main svg {
+  animation: xm-svg-nudge 1.8s ease-in-out infinite;
+}
+.xm-copy-btn svg rect,
+.xm-copy-btn svg path {
+  stroke-dasharray: 40;
+  animation: xm-svg-draw 3s ease-in-out infinite alternate;
+}
+
+@keyframes xm-svg-draw {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes xm-svg-pulse {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes xm-svg-flow {
+  to { stroke-dashoffset: -20; }
+}
+@keyframes xm-svg-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(56, 189, 248, .35)); }
+  50% { filter: drop-shadow(0 0 9px rgba(168, 85, 247, .7)); }
+}
+@keyframes xm-svg-arrow {
+  0%, 100% { stroke-dashoffset: 0; }
+  50% { stroke-dashoffset: -8; }
+}
+@keyframes xm-svg-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-logo-mark, .xm-logo-mark *, .xm-card-action svg, .xm-card-action svg *, .xm-copy-btn svg * {
+    animation: none !important;
+  }
+}
