@@ -1805,14 +1805,14 @@ function ProjectDetailPage() {
               JSX("span", {
                 children: [
                   JSX("small", { children: t.projectTheme }),
-                  JSX("strong", { children: themeLabel }),
+                  JSX("strong", { className: "xm-detail-tag is-theme", children: themeLabel }),
                 ],
               }),
               project.progress != null &&
                 JSX("span", {
                   children: [
                     JSX("small", { children: t.progress }),
-                    JSX("strong", { children: [project.progress, "%"] }),
+                    JSX("strong", { className: "xm-detail-tag is-progress", children: [project.progress, "%"] }),
                   ],
                 }),
             ],

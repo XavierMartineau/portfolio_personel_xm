@@ -6345,6 +6345,31 @@
 .xm-detail-page .xm-resources {
   background-image: radial-gradient(circle at 95% 0, var(--project-glow), transparent 58%), linear-gradient(135deg, #ffffff10, transparent 55%);
 }
+.xm-detail-meta strong.xm-detail-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 25px;
+  padding: 0 10px;
+  border: 1px solid #28c4fa55;
+  border-radius: 999px;
+  color: #a4e7fa;
+  background: #28c4fa14;
+}
+.xm-detail-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.xm-detail-meta strong.xm-detail-tag.is-progress {
+  color: #d3baff;
+  border-color: #b052ff55;
+  background: #b052ff14;
+}
 .xm-card-slot.is-done { background-image: radial-gradient(circle at 90% 0, #35e6a126, transparent 45%), linear-gradient(145deg, #ffffff12, #0c1421b8 70%); }
 .xm-card-slot.is-wip { background-image: radial-gradient(circle at 90% 0, #ffad3229, transparent 45%), linear-gradient(145deg, #ffffff12, #0c1421b8 70%); }
 .xm-card-slot.is-abandoned { background-image: radial-gradient(circle at 90% 0, #fb4d6229, transparent 45%), linear-gradient(145deg, #ffffff12, #14101bb8 70%); }
