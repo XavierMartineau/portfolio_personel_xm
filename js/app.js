@@ -60,6 +60,8 @@ var content = {
     ],
     copy: "Copier XM",
     copied: "Copié",
+    chooseLanguage: "Choisir la langue",
+    mainNavigation: "Navigation principale",
     introKicker: "Signal personnel initialisé",
     introTitle: "Bienvenue dans l’univers XM",
     introText:
@@ -215,6 +217,8 @@ var content = {
     ],
     copy: "Copy XM",
     copied: "Copied",
+    chooseLanguage: "Choose language",
+    mainNavigation: "Main navigation",
     introKicker: "Personal signal initialized",
     introTitle: "Welcome to the XM universe",
     introText:
@@ -699,7 +703,8 @@ function IntroPage() {
               }),
               JSX("div", {
                 className: "xm-language",
-                "aria-label": "Choisir la langue",
+                role: "group",
+                "aria-label": t.chooseLanguage,
                 children: ["fr", "en"].map((lang) =>
                   JSX(
                     "button",
@@ -2283,9 +2288,47 @@ function ProjectResources({ project, language, t }) {
 }
 
 // --- 9. Racine de l'application -----------------------------------------------------------
-/** Les pages à identifiant partagent un HTML ; le navigateur complète leurs métadonnées. */
-function updateProjectMetadata(language) {
-  if (!["/projets/detail", "/projets/ressources", "/projets/3d"].includes(route)) return;
+function updateMetadataText(title, description) {
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+    document.querySelector(selector).content = title;
+  }
+  for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    document.querySelector(selector).content = description;
+  }
+}
+
+/** Le navigateur adapte les métadonnées à la langue et au projet sélectionnés. */
+function updatePageMetadata(language, t) {
+  if (!["/projets/detail", "/projets/ressources", "/projets/3d"].includes(route)) {
+    const titles = {
+      "/": language === "fr" ? "Portfolio créatif XM — Xavier Martineau" : "XM Creative Portfolio — Xavier Martineau",
+      "/accueil": language === "fr" ? "Accueil — Portfolio XM" : "Home — XM Portfolio",
+      "/portfolio": t.portfolioTitle,
+      "/projets": `${t.allProjectsTitle} — Portfolio XM`,
+      "/projets/liste": `${t.allProjectsTitle} — Portfolio XM`,
+      "/termines": `${t.doneTitle} — Portfolio XM`,
+      "/en-cours": `${t.wipTitle} — Portfolio XM`,
+      "/refontes": `${t.abandonedTitle} — Portfolio XM`,
+      "/lab": `${t.labTitle} — Portfolio XM`,
+      "/404": `${t.notFoundTitle} — Portfolio XM`,
+    };
+    const descriptions = {
+      "/": t.introText,
+      "/accueil": t.heroText,
+      "/portfolio": t.portfolioText,
+      "/projets": t.allProjectsText,
+      "/projets/liste": t.allProjectsText,
+      "/termines": t.doneText,
+      "/en-cours": t.wipText,
+      "/refontes": t.abandonedText,
+      "/lab": t.labText,
+      "/404": t.notFoundText,
+    };
+    if (titles[route]) updateMetadataText(titles[route], descriptions[route]);
+    return;
+  }
   const project = projects.find((item) => item.id === new URLSearchParams(location.search).get("id"));
   const isResources = route === "/projets/ressources";
   const title = project
@@ -2298,16 +2341,9 @@ function updateProjectMetadata(language) {
             : `Images, files and references for ${project.title[language]}.`)
         : project.description[language])
     : (language === "fr" ? "Ce projet est introuvable." : "This project could not be found.");
-  document.title = title;
-  document.querySelector('meta[name="description"]').content = description;
+  updateMetadataText(title, description);
   document.querySelector('meta[name="robots"]').content =
     project && !project.placeholder && route !== "/projets/3d" ? "index, follow" : "noindex, follow";
-  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
-    document.querySelector(selector).content = title;
-  }
-  for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
-    document.querySelector(selector).content = description;
-  }
   if (project && !project.placeholder && route !== "/projets/3d") {
     const filename = isResources ? "projet-ressources.html" : "projet.html";
     const url = `https://xaviermartineau.github.io/portfolio_personel_xm/html/${filename}?id=${encodeURIComponent(project.id)}`;
@@ -2335,7 +2371,7 @@ function updateProjectMetadata(language) {
 function Root() {
   const language = getLanguage();
   const t = content[language];
-  updateProjectMetadata(language);
+  updatePageMetadata(language, t);
   const isIntro = route === "/";
   // Copie « XM — <url du site> » dans le presse-papiers (avec repli pour vieux navigateurs)
   const handleCopy = async () => {
@@ -2388,7 +2424,7 @@ function Root() {
             }),
             JSX("nav", {
               className: "xm-nav",
-              "aria-label": "Navigation principale",
+              "aria-label": t.mainNavigation,
               children: paths.map((path, index) =>
                 JSX(
                   "a",
@@ -2411,6 +2447,7 @@ function Root() {
                 JSX("button", {
                   className: "xm-copy-btn",
                   type: "button",
+                  "aria-label": copied ? t.copied : t.copy,
                   onClick: handleCopy,
                   children: [
                     JSX(CopyIcon, {}),
@@ -2419,7 +2456,8 @@ function Root() {
                 }),
                 JSX("div", {
                   className: "xm-language",
-                  "aria-label": "Choisir la langue",
+                  role: "group",
+                  "aria-label": t.chooseLanguage,
                   children: ["fr", "en"].map((lang) =>
                     JSX(
                       "button",
@@ -2483,7 +2521,10 @@ window.addEventListener(
 // Sur l'intro, la touche Entrée mène à la page d'accueil
 if (route === "/") {
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") navigate("/accueil");
+    if (event.key === "Enter" && !event.isComposing &&
+        !(event.target instanceof Element && event.target.closest("a, button, input, select, textarea, [contenteditable]"))) {
+      navigate("/accueil");
+    }
   });
 }
 

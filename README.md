@@ -52,3 +52,5 @@ Les fiches de projet utilisent une page HTML commune pilotée par JSON : le
 navigateur met à jour leurs titres et descriptions après chargement. Les robots
 de partage qui n'exécutent pas JavaScript affichent donc l'aperçu générique du
 portfolio, pas un aperçu propre à chaque projet.
+Les titres et descriptions sont aussi adaptés à la langue choisie dans le
+navigateur ; sans JavaScript, les métadonnées statiques restent en français.

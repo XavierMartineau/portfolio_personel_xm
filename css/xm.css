@@ -6387,6 +6387,15 @@
   }
 }
 
+@media (max-width: 440px) {
+  .xm-page-heading > div, .xm-detail-header > div:first-child { min-width: 0; }
+  .xm-page-heading h1, .xm-detail-header h1 {
+    font-size: clamp(34px, 10.5vw, 46px);
+    overflow-wrap: anywhere;
+  }
+  .xm-terminal-content h1 strong { font-size: clamp(22px, 8.3vw, 38px); }
+}
+
 @property --tw-rotate-x {
   syntax: "*";
   inherits: false
