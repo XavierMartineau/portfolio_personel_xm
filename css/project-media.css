@@ -1,5 +1,5 @@
 /* ==========================================================================
-   project-media.css — Photos de projets, web viewer (iframe) et dock 3D
+   project-media.css — Photos, fiches, ressources et aperçu web
    Chargé via @import dans xm.css.
    ========================================================================== */
 
@@ -22,6 +22,348 @@
 /* Visuel de la page détail quand il contient une photo */
 .xm-detail-visual:has(.xm-slot-photo) { position: relative; overflow: hidden; min-height: 320px; }
 
+/* --- Fiche projet : informations vérifiées et prochaines pistes ------------- */
+.xm-detail-empty.xm-project-facts {
+  justify-content: flex-start;
+  padding: clamp(26px, 3vw, 42px);
+}
+.xm-detail-empty.xm-project-facts h2 { margin: 14px 0 24px; font-size: clamp(28px, 3vw, 40px); }
+.xm-project-facts dl { display: grid; }
+.xm-project-fact {
+  display: grid;
+  grid-template-columns: minmax(110px, .75fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(148, 163, 184, .17);
+}
+.xm-project-fact dt {
+  color: #97a6bc;
+  font: 500 10px/1.5 "JetBrains Mono", monospace;
+  letter-spacing: .04em;
+}
+.xm-project-fact dd {
+  color: #bfd5e5;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.xm-project-next {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 30px;
+  margin-top: 16px;
+  padding: clamp(26px, 3vw, 40px);
+  border: 1px solid rgba(148, 163, 184, .17);
+  border-radius: 20px;
+  background: linear-gradient(125deg, rgba(56, 189, 248, .07), transparent 45%), rgba(15, 20, 33, .75);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .04);
+}
+.xm-project-next h2 {
+  margin: 14px 0 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+.xm-project-next ul { list-style: none; }
+.xm-project-next li {
+  display: flex;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, .14);
+}
+.xm-project-next li span { color: #67e8f9; font: 500 10px/1.7 "JetBrains Mono", monospace; }
+.xm-project-next li p, .xm-project-next-empty { color: #c0cbdb; font-size: 14px; line-height: 1.7; }
+
+/* La galerie reste statique : les fichiers 3D sont des liens, pas des scènes WebGL. */
+.xm-resources {
+  margin-top: 16px;
+  scroll-margin-top: 100px;
+  padding: clamp(24px, 3vw, 42px);
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 22px;
+  background: linear-gradient(130deg, rgba(255, 255, 255, .07), transparent 40%), rgba(15, 20, 33, .72);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .08), 0 18px 50px rgba(0, 0, 0, .18);
+}
+.xm-resources-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.xm-resources-summary h2, .xm-resources-collection > h2 {
+  margin: 14px 0 0;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+.xm-resources-summary p { margin-top: 12px; color: #b7c8df; font-size: 14px; line-height: 1.6; }
+.xm-resources-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 17px;
+  border: 1px solid rgba(103, 232, 249, .4);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(56, 189, 248, .2), rgba(168, 85, 247, .18));
+  color: #e8faff;
+  font: 600 12px/1.3 "Space Grotesk", sans-serif;
+  text-decoration: none;
+}
+.xm-resources-open svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.xm-resources-open:hover { border-color: #a5f3fc; background: rgba(56, 189, 248, .28); }
+.xm-resources-open:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.xm-resource-group { margin-top: 30px; }
+.xm-resource-group h3 {
+  margin-bottom: 12px;
+  color: #a9bfd5;
+  font: 600 10px/1.5 "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.xm-resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.xm-resource-card {
+  min-width: 0;
+  max-width: 230px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 15px;
+  background: rgba(8, 13, 23, .6);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .06);
+}
+.xm-resource-preview { display: block; width: 100%; aspect-ratio: 16 / 9; background: #080d16; }
+.xm-resource-preview:is(button) { cursor: zoom-in; padding: 0; border: 0; }
+.xm-resource-preview img { width: 100%; height: 100%; object-fit: cover; }
+.xm-resource-preview-error { display: none; padding: 16px; color: #b7cfe1; font: 600 12px/1.5 "Space Grotesk", sans-serif; }
+.xm-resource-preview.has-load-error { cursor: pointer; }
+.xm-resource-preview.has-load-error img { display: none; }
+.xm-resource-preview.has-load-error .xm-resource-preview-error { display: block; }
+.xm-resource-card[data-type="svg"] .xm-resource-preview img { object-fit: contain; padding: 8px; }
+.xm-resource-info { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px; }
+.xm-resource-info > div { display: grid; min-width: 0; gap: 5px; }
+.xm-resource-info .xm-resource-actions { flex-shrink: 0; justify-items: end; gap: 9px; }
+.xm-resource-info small { color: #8da6c1; font: 500 9px/1 "JetBrains Mono", monospace; letter-spacing: .08em; }
+.xm-resource-info span { color: #bfd5e5; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.xm-resource-info a, .xm-resource-info button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  color: #8ddcfb;
+  font: 500 10px/1.4 "JetBrains Mono", monospace;
+  text-decoration: none;
+  background: none;
+  cursor: pointer;
+}
+.xm-resource-info a:hover, .xm-resource-info button:hover { color: #9de8d1; }
+.xm-resource-info a:focus-visible, .xm-resource-info button:focus-visible, .xm-resource-preview:focus-visible { outline: 2px solid #67e8f9; outline-offset: -3px; }
+.xm-resource-info svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.xm-resource-empty { margin-top: 22px; color: #b0bed0; font-size: 14px; }
+
+/* Page de collection : catégories et modes d'affichage restent pilotés par le JSON. */
+.xm-resources-page .xm-detail-header {
+  display: block;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #8cc9ff2b;
+  border-radius: 24px;
+  background: radial-gradient(circle at 85% 10%, var(--project-glow), transparent 40%),
+    linear-gradient(120deg, #16263a, #101422 65%, #1c1834);
+  box-shadow: inset 0 1px #ffffff12, 0 20px 60px #00000030;
+}
+.xm-resources-page .xm-detail-header h1 {
+  max-width: 900px;
+  margin-top: 10px;
+  font-size: clamp(38px, 5vw, 68px);
+}
+.xm-resources-page .xm-detail-header > div:first-child > p { margin-top: 12px; }
+.xm-detail-page.xm-resources-page .xm-resources-library {
+  margin-top: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.xm-library-heading, .xm-resource-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.xm-library-eyebrow {
+  color: #8db4d5;
+  font: 600 10px/1.5 "JetBrains Mono", monospace;
+  letter-spacing: .12em;
+}
+.xm-resources-page .xm-library-heading h2 {
+  margin: 4px 0 0;
+  font-size: clamp(27px, 3vw, 38px);
+}
+.xm-library-total {
+  padding: 9px 13px;
+  border: 1px solid #9dbbdd30;
+  border-radius: 999px;
+  background: #172436a8;
+  color: #b7cfe1;
+  font: 500 10px/1.3 "JetBrains Mono", monospace;
+}
+.xm-library-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.xm-library-categories a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid #8cbce72b;
+  border-radius: 10px;
+  background: #142031b3;
+  color: #c1d3e4;
+  font: 500 11px/1.3 "Space Grotesk", sans-serif;
+  text-decoration: none;
+  transition: border-color .2s, background .2s;
+}
+.xm-library-categories a span { color: var(--project-accent); font: 500 9px/1 "JetBrains Mono", monospace; }
+.xm-library-categories a:hover { border-color: #75d7ec80; background: #21374a; }
+.xm-library-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  color: #afc4d9;
+  font: 500 11px/1.4 "JetBrains Mono", monospace;
+}
+.xm-layout-switch, .xm-carousel-controls { display: flex; gap: 5px; }
+.xm-layout-switch {
+  padding: 4px;
+  border: 1px solid #92b6d733;
+  border-radius: 12px;
+  background: #0c1421c9;
+}
+.xm-layout-switch button, .xm-carousel-controls button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #a9bed1;
+}
+.xm-layout-switch button { display: flex; align-items: center; gap: 8px; padding: 9px 12px; font: 600 11px/1 "Space Grotesk", sans-serif; }
+.xm-layout-switch button span { font-size: 15px; }
+.xm-layout-switch button[aria-pressed="true"] { border-color: #7ccddd59; background: #264153; color: #c5f2eb; }
+.xm-carousel-controls button { width: 36px; height: 36px; border-color: #91b9d23b; background: #152336; font-size: 17px; }
+.xm-carousel-controls button:disabled { opacity: .35; cursor: default; }
+.xm-layout-switch button:hover, .xm-carousel-controls button:not(:disabled):hover { color: #dcf8f6; border-color: #7ccddd80; }
+.xm-library-categories a:focus-visible, .xm-layout-switch button:focus-visible, .xm-carousel-controls button:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+.xm-resources-page .xm-resource-group {
+  margin-top: 24px;
+  padding: clamp(18px, 2.5vw, 30px);
+  scroll-margin-top: 100px;
+  border: 1px solid #96b5d62b;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #9cd8ff0b, transparent 45%), #101824c9;
+  box-shadow: inset 0 1px #ffffff0d, 0 14px 36px #0000001c;
+}
+.xm-resources-page .xm-resource-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--project-accent);
+  font: 600 13px/1.4 "Space Grotesk", sans-serif;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.xm-resource-group h3 span { color: #8da6c1; font: 500 9px/1 "JetBrains Mono", monospace; }
+.xm-resources-page .xm-resource-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.xm-resources-page .xm-resource-card {
+  max-width: 270px;
+  transition: border-color .2s, transform .2s;
+}
+.xm-resources-page .xm-resource-card:hover { border-color: #80cde978; transform: translateY(-2px); }
+.xm-resources-page .xm-resource-preview { overflow: hidden; }
+.xm-resources-page .xm-resource-preview img { transition: transform .35s ease; }
+.xm-resources-page .xm-resource-preview:hover img { transform: scale(1.05); }
+.xm-resources-page .xm-resource-info { align-items: flex-start; }
+.xm-resources-page .xm-resource-info span { font-weight: 600; }
+.xm-resources-page .xm-resource-card.is-file { min-height: 90px; }
+.xm-resources-page .xm-resource-card.is-file .xm-resource-info { height: 100%; }
+.xm-resources-page .xm-resource-group.is-carousel .xm-resource-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 250px);
+  grid-template-columns: none;
+  overflow-x: auto;
+  padding: 3px 0 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #5985a8 #111b29;
+  scrollbar-width: thin;
+}
+.xm-resources-page .xm-resource-group.is-carousel .xm-resource-card { scroll-snap-align: start; }
+@media (max-width: 600px) {
+  .xm-resources-page .xm-detail-header { padding: 24px 20px; }
+  .xm-library-display { align-items: flex-start; flex-direction: column; }
+  .xm-resources-page .xm-resource-card { max-width: none; }
+  .xm-resources-page .xm-resource-group { padding: 18px; }
+}
+
+.xm-image-viewer {
+  width: min(1300px, calc(100% - 24px));
+  max-width: none;
+  height: min(90vh, 950px);
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid rgba(148, 195, 230, .3);
+  border-radius: 20px;
+  background: #080d18;
+  color: #e8f2ff;
+}
+.xm-image-viewer[open] { display: flex; flex-direction: column; }
+.xm-image-viewer-screen { display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.xm-image-viewer-screen:fullscreen { width: 100%; height: 100%; padding: 18px; background: #080d18; }
+.xm-image-viewer::backdrop { background: rgba(3, 6, 14, .88); backdrop-filter: blur(8px); }
+.xm-image-viewer header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.xm-image-viewer header span { font: 600 13px/1.5 "Space Grotesk", sans-serif; }
+.xm-image-viewer header div { display: flex; flex-wrap: wrap; gap: 8px; }
+.xm-image-viewer button {
+  cursor: pointer;
+  padding: 10px 14px;
+  border: 1px solid rgba(103, 232, 249, .35);
+  border-radius: 10px;
+  background: rgba(56, 189, 248, .12);
+  color: #e8faff;
+  font: 600 12px/1.3 "Space Grotesk", sans-serif;
+}
+.xm-image-viewer button:hover { background: rgba(56, 189, 248, .28); }
+.xm-image-viewer button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.xm-image-viewer [role="alert"] { margin-top: 12px; color: #ffbdc7; }
+.xm-image-viewer-stage { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; gap: 12px; padding-top: 16px; }
+.xm-image-viewer-stage img { max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; }
+.xm-image-viewer-stage button { flex-shrink: 0; font-size: 20px; }
+@media (max-width: 700px) {
+  .xm-project-next { grid-template-columns: 1fr; gap: 16px; }
+  .xm-project-fact { grid-template-columns: 1fr; gap: 5px; }
+}
+
 /* --- Web viewer : site du projet affiché dans une iframe ---------------------- */
 .xm-web-viewer {
   margin: 28px 0;
@@ -32,6 +374,8 @@
 }
 .xm-web-viewer header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
   justify-content: space-between;
   align-items: center;
   padding: 14px 22px;
@@ -40,6 +384,23 @@
   color: #38bdf8;
   border-bottom: 1px solid rgba(148, 163, 184, .16);
 }
+.xm-web-viewer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.xm-web-viewer-actions button {
+  cursor: pointer;
+  padding: 10px 14px;
+  border: 1px solid rgba(103, 232, 249, .42);
+  border-radius: 10px;
+  background: linear-gradient(120deg, rgba(56, 189, 248, .2), rgba(168, 85, 247, .18));
+  color: #e8faff;
+  font: inherit;
+  letter-spacing: .04em;
+}
+.xm-web-viewer-actions button:hover { border-color: #a5f3fc; background: rgba(56, 189, 248, .26); }
+.xm-web-viewer-actions button:focus-visible, .xm-web-viewer header a:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+.xm-web-viewer-hint { padding: 26px 22px; color: #b7c8df; font-size: 14px; line-height: 1.6; }
 .xm-web-viewer header a {
   display: inline-flex;
   align-items: center;
@@ -54,43 +415,4 @@
   height: min(78vh, 760px);
   border: 0;
   background: #fff;
-}
-
-/* --- Viewer 3D : tout est rangé dans un dock à droite, sans chevauchement ------- */
-/* Statistiques (meshes / textures / triangles) : en haut à gauche */
-.xm-viewer-stats { top: 16px; right: auto; left: 16px; }
-/* Aide aux contrôles : en bas à gauche, jamais sous le dock (320px réservés à droite) */
-.xm-viewer-hint { max-width: calc(100% - 320px); bottom: 16px; left: 16px; }
-/* Dock : colonne à droite (Modèle, Mode, Affichage, Zones), défile si trop long */
-.xm-dock { position: absolute; top: 16px; right: 16px; bottom: 16px; z-index: 6; width: 268px; display: flex; flex-direction: column; gap: 14px; padding: 14px; overflow-y: auto; background: rgba(8, 10, 17, .85); border: 1px solid rgba(56, 189, 248, .3); backdrop-filter: blur(10px); color: #cbd5e1; }
-/* Dock vide (pas encore de modèle) : on le cache */
-.xm-dock:empty { display: none; }
-/* Titre de section du dock */
-.xm-dock-section h4 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #67e8f9; }
-/* Disposition : boutons côte à côte (modèle, mode) ou empilés (affichage, zones) */
-.xm-dock-row { display: flex; gap: 6px; }
-.xm-dock-grid, .xm-dock-list { display: flex; flex-direction: column; gap: 4px; }
-/* Boutons du dock ; `.is-active` = option activée / zone ou mode courant */
-.xm-dock button { cursor: pointer; border: 1px solid rgba(148, 163, 184, .25); background: transparent; color: inherit; font: 600 12px/1.25 inherit; padding: 8px 10px; text-align: left; transition: .2s; }
-.xm-dock-row button { flex: 1; text-align: center; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
-.xm-dock button:hover { border-color: #38bdf8; color: #fff; }
-.xm-dock button.is-active { background: rgba(56, 189, 248, .22); border-color: #38bdf8; color: #fff; }
-/* Pastille ○ (désactivé) / ● (activé) devant chaque option d'affichage */
-.xm-dock-grid button::before { content: "○ "; opacity: .6; }
-.xm-dock-grid button.is-active::before { content: "● "; opacity: 1; }
-/* Voile « Chargement du modèle » par-dessus la scène (ne bloque pas la souris) */
-.xm-model-loading { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: rgba(8, 10, 17, .7); color: #a5f3fc; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; pointer-events: none; }
-/* Cercle qui tourne + barre de progression du téléchargement */
-.xm-spinner { width: 46px; height: 46px; border: 3px solid rgba(56, 189, 248, .2); border-top-color: #38bdf8; border-radius: 50%; animation: xm-spin .9s linear infinite; }
-.xm-load-bar { width: 220px; height: 4px; background: rgba(148, 163, 184, .2); overflow: hidden; }
-.xm-load-bar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #a855f7); transition: width .2s; }
-@keyframes xm-spin { to { transform: rotate(360deg); } }
-/* Avertissement de lag : en haut, à droite des statistiques, sans toucher au dock */
-.xm-viewer-warning { position: absolute; z-index: 5; top: 16px; left: 210px; right: 300px; margin: 0; padding: 8px 12px; font-size: 12px; line-height: 1.35; color: #fde68a; background: rgba(8, 10, 17, .85); border: 1px solid rgba(251, 191, 36, .4); pointer-events: none; }
-/* Mobile / fenêtre étroite : le dock devient un panneau en bas, l'aide est masquée */
-@media (max-width: 900px) {
-  .xm-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 40%; }
-  .xm-viewer-hint { display: none; }
-  .xm-viewer-stats { top: 12px; left: 12px; width: 170px; }
-  .xm-viewer-warning { top: 12px; left: 194px; right: 12px; font-size: 11px; }
 }

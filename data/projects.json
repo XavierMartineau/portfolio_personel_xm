@@ -13,6 +13,9 @@
       "fr": "Intelligence consciente fragmentée : le monde est brisé, les dimensions se fracturent et la seule voix qui reste est celle d’ECHO.",
       "en": "A fragmented conscious intelligence: the world is broken, dimensions fracture and the only voice left is ECHO’s."
     },
+    "createdAt": null,
+    "software": [],
+    "ai": { "percentage": null, "usage": null },
     "references": [
       {
         "label": "GitHub",
@@ -23,6 +26,36 @@
       "src": null
     },
     "image": "assets/images/projects/echoes.png",
+    "resources": [
+      { "type": "image", "label": { "fr": "Introduction — dialogue avec ECHO", "en": "Introduction — dialogue with ECHO" }, "url": "assets/images/projects/echoes-introduction.png" },
+      { "type": "image", "label": { "fr": "Écran d’identification", "en": "Sign-in screen" }, "url": "assets/images/projects/echoes-connexion.png" },
+      { "type": "image", "label": { "fr": "Sélection des niveaux — profil de démonstration", "en": "Level selection — demonstration profile" }, "url": "assets/images/projects/echoes-niveaux.png" },
+      { "type": "svg", "label": { "fr": "Scène d’accueil — mobile", "en": "Home scene — mobile" }, "url": "assets/images/projects/echoes/svg/accueil/adaptatif/home-scene-mobile.svg" },
+      { "type": "svg", "label": { "fr": "Scène d’accueil — ordinateur", "en": "Home scene — desktop" }, "url": "assets/images/projects/echoes/svg/accueil/adaptatif/home-scene-pc.svg" },
+      { "type": "svg", "label": { "fr": "Scène d’accueil — tablette", "en": "Home scene — tablet" }, "url": "assets/images/projects/echoes/svg/accueil/adaptatif/home-scene-tablette.svg" },
+      { "type": "svg", "label": { "fr": "Introduction — arrière-plan", "en": "Introduction — background" }, "url": "assets/images/projects/echoes/svg/animations-depart/intro-bg.svg" },
+      { "type": "svg", "label": { "fr": "Introduction — noyau", "en": "Introduction — core" }, "url": "assets/images/projects/echoes/svg/animations-depart/intro-core.svg" },
+      { "type": "svg", "label": { "fr": "Introduction — fragments", "en": "Introduction — shards" }, "url": "assets/images/projects/echoes/svg/animations-depart/intro-shards.svg" },
+      { "type": "svg", "label": { "fr": "Clé USB 01", "en": "USB key 01" }, "url": "assets/images/projects/echoes/svg/cles/key-01-usb.svg" },
+      { "type": "svg", "label": { "fr": "Clé USB 02", "en": "USB key 02" }, "url": "assets/images/projects/echoes/svg/cles/key-02-usb.svg" },
+      { "type": "svg", "label": { "fr": "Clé USB 03", "en": "USB key 03" }, "url": "assets/images/projects/echoes/svg/cles/key-03-usb.svg" },
+      { "type": "svg", "label": { "fr": "Clé USB 04", "en": "USB key 04" }, "url": "assets/images/projects/echoes/svg/cles/key-04-usb.svg" },
+      { "type": "svg", "label": { "fr": "Clé USB 05", "en": "USB key 05" }, "url": "assets/images/projects/echoes/svg/cles/key-05-usb.svg" },
+      { "type": "svg", "label": { "fr": "Clé USB 06", "en": "USB key 06" }, "url": "assets/images/projects/echoes/svg/cles/key-06-usb.svg" },
+      { "type": "svg", "label": { "fr": "Clé USB 07", "en": "USB key 07" }, "url": "assets/images/projects/echoes/svg/cles/key-07-usb.svg" },
+      { "type": "svg", "label": { "fr": "Connexion — fragments", "en": "Sign-in — fragments" }, "url": "assets/images/projects/echoes/svg/connexion/login-fragments.svg" },
+      { "type": "svg", "label": { "fr": "Final — appareil de profil", "en": "Finale — device side view" }, "url": "assets/images/projects/echoes/svg/fin/appareil-cote.svg" },
+      { "type": "svg", "label": { "fr": "Final — clé 07 en 3D", "en": "Finale — key 07 in 3D" }, "url": "assets/images/projects/echoes/svg/fin/cle-07-3d.svg" },
+      { "type": "svg", "label": { "fr": "Final — ordinateur de profil", "en": "Finale — computer side view" }, "url": "assets/images/projects/echoes/svg/fin/ordinateur-cote.svg" },
+      { "type": "svg", "label": { "fr": "Final — ordinateur", "en": "Finale — computer" }, "url": "assets/images/projects/echoes/svg/fin/ordinateur.svg", "preview": "assets/images/projects/echoes/previews/ordinateur.svg" },
+      { "type": "svg", "label": { "fr": "Final — tablette", "en": "Finale — tablet" }, "url": "assets/images/projects/echoes/svg/fin/tablette.svg", "preview": "assets/images/projects/echoes/previews/tablette.svg" },
+      { "type": "svg", "label": { "fr": "Final — téléphone", "en": "Finale — phone" }, "url": "assets/images/projects/echoes/svg/fin/telephone.svg", "preview": "assets/images/projects/echoes/previews/telephone.svg" },
+      { "type": "svg", "label": { "fr": "La forge", "en": "The forge" }, "url": "assets/images/projects/echoes/svg/forge/forge.svg" },
+      { "type": "svg", "label": { "fr": "Intelligence artificielle ECHO", "en": "ECHO artificial intelligence" }, "url": "assets/images/projects/echoes/svg/ia/echo-ai.svg" },
+      { "type": "svg", "label": { "fr": "Identité — favicon ECHOES", "en": "Identity — ECHOES favicon" }, "url": "assets/images/projects/echoes/svg/identite/echoes-favicon.svg" },
+      { "type": "svg", "label": { "fr": "Identité — emblème ECHOES", "en": "Identity — ECHOES mark" }, "url": "assets/images/projects/echoes/svg/identite/echoes-mark.svg" },
+      { "type": "svg", "label": { "fr": "Motif fractal", "en": "Fractal motif" }, "url": "assets/images/projects/echoes/svg/motifs/fractal-motif.svg" }
+    ],
     "webviewer": "https://xaviermartineau.github.io/ECHOES-Fragments-of-Reality-XM/"
   },
   {
@@ -39,6 +72,9 @@
       "fr": "Une histoire interactive bilingue : une porte, deux langues, une maison pleine de secrets.",
       "en": "A bilingual interactive story: one door, two languages, a house full of secrets."
     },
+    "createdAt": null,
+    "software": [],
+    "ai": { "percentage": null, "usage": null },
     "references": [
       {
         "label": "GitHub",
@@ -49,6 +85,26 @@
       "src": null
     },
     "image": "assets/images/projects/la-maison.png",
+    "resources": [
+      { "type": "image", "label": { "fr": "01 — Hall et escaliers", "en": "01 — Hall and staircases" }, "url": "assets/images/projects/la-maison/01.jpg" },
+      { "type": "image", "label": { "fr": "02 — Bibliothèque dans l’obscurité", "en": "02 — Library in the dark" }, "url": "assets/images/projects/la-maison/02.jpg" },
+      { "type": "image", "label": { "fr": "03 — Chambre abandonnée", "en": "03 — Abandoned bedroom" }, "url": "assets/images/projects/la-maison/03.jpg" },
+      { "type": "image", "label": { "fr": "04 — Armoire et créature", "en": "04 — Cabinet and creature" }, "url": "assets/images/projects/la-maison/04.jpg" },
+      { "type": "image", "label": { "fr": "05 — Couloir et silhouettes", "en": "05 — Hallway and silhouettes" }, "url": "assets/images/projects/la-maison/05.jpg" },
+      { "type": "image", "label": { "fr": "06 — Escalier derrière la porte", "en": "06 — Staircase behind the door" }, "url": "assets/images/projects/la-maison/06.jpg" },
+      { "type": "image", "label": { "fr": "07 — Buanderie abandonnée", "en": "07 — Abandoned laundry room" }, "url": "assets/images/projects/la-maison/07.jpg" },
+      { "type": "image", "label": { "fr": "08 — Livre jaune", "en": "08 — Yellow book" }, "url": "assets/images/projects/la-maison/08.jpg" },
+      { "type": "image", "label": { "fr": "09 — La maison", "en": "09 — The house" }, "url": "assets/images/projects/la-maison/09.jpg" },
+      { "type": "image", "label": { "fr": "10 — Passerelle orange", "en": "10 — Orange walkway" }, "url": "assets/images/projects/la-maison/10.jpg" },
+      { "type": "image", "label": { "fr": "11 — Armoire ouverte", "en": "11 — Open cabinet" }, "url": "assets/images/projects/la-maison/11.jpg" },
+      { "type": "image", "label": { "fr": "12 — Trousse de premiers soins", "en": "12 — First-aid kit" }, "url": "assets/images/projects/la-maison/12.jpg" },
+      { "type": "image", "label": { "fr": "13 — Salle abandonnée", "en": "13 — Abandoned room" }, "url": "assets/images/projects/la-maison/13.jpg" },
+      { "type": "image", "label": { "fr": "14 — Salle et ouverture au plafond", "en": "14 — Room and ceiling opening" }, "url": "assets/images/projects/la-maison/14.jpg" },
+      { "type": "image", "label": { "fr": "15 — Crâne et cadre", "en": "15 — Skull and frame" }, "url": "assets/images/projects/la-maison/15.jpeg" },
+      { "type": "image", "label": { "fr": "16 — Tunnel lumineux", "en": "16 — Illuminated tunnel" }, "url": "assets/images/projects/la-maison/16.jpg" },
+      { "type": "image", "label": { "fr": "17 — Porte et serrure", "en": "17 — Door and lock" }, "url": "assets/images/projects/la-maison/17.png" },
+      { "type": "image", "label": { "fr": "18 — Porte ouverte sur la nuit", "en": "18 — Door opening into the night" }, "url": "assets/images/projects/la-maison/18.png" }
+    ],
     "webviewer": "https://xaviermartineau.github.io/La_Maison_xavier/"
   },
   {
@@ -62,9 +118,12 @@
       "en": "Atelier chromatique"
     },
     "description": {
-      "fr": "Projet terminé : Atelier chromatique.",
-      "en": "Completed project: Atelier chromatique."
+      "fr": "Un projet web créatif consacré à l’univers chromatique.",
+      "en": "A creative web project exploring the world of colour."
     },
+    "createdAt": null,
+    "software": [],
+    "ai": { "percentage": null, "usage": null },
     "references": [
       {
         "label": "GitHub",
@@ -79,6 +138,7 @@
   },
   {
     "id": "done-04",
+    "placeholder": true,
     "slot": "Slot 04",
     "status": "done",
     "theme": "web",
@@ -110,6 +170,31 @@
       "fr": "Escape room point & click dans un pénitencier militaire infecté : fouillez, crochetez, survivez.",
       "en": "Point & click escape room in an infected military prison: search, lockpick, survive."
     },
+    "createdAt": null,
+    "software": [],
+    "ai": { "percentage": null, "usage": null },
+    "nextSteps": [
+      {
+        "fr": "Faire le point sur les mécaniques de fouille, de crochetage et de survie à terminer.",
+        "en": "Review which search, lockpicking and survival mechanics remain to be completed."
+      },
+      {
+        "fr": "Vérifier les environnements, la progression et les tests avant la version finale.",
+        "en": "Review the environments, progression and testing before the final release."
+      }
+    ],
+    "resources": [
+      {
+        "type": "image",
+        "label": { "fr": "Hall principal", "en": "Main hall" },
+        "url": "assets/images/projects/last-refuge-hall.png"
+      },
+      {
+        "type": "image",
+        "label": { "fr": "Arène finale", "en": "Final arena" },
+        "url": "assets/images/projects/last-refuge-arene.png"
+      }
+    ],
     "references": [
       {
         "label": "GitHub",
@@ -128,10 +213,11 @@
   },
   {
     "id": "wip-02",
+    "placeholder": true,
     "slot": "WIP 02",
     "status": "wip",
     "theme": "3d",
-    "progress": 46,
+    "progress": null,
     "title": {
       "fr": "WIP 02",
       "en": "WIP 02"
@@ -147,10 +233,11 @@
   },
   {
     "id": "wip-03",
+    "placeholder": true,
     "slot": "WIP 03",
     "status": "wip",
     "theme": "games",
-    "progress": 63,
+    "progress": null,
     "title": {
       "fr": "WIP 03",
       "en": "WIP 03"
@@ -166,10 +253,11 @@
   },
   {
     "id": "wip-04",
+    "placeholder": true,
     "slot": "WIP 04",
     "status": "wip",
     "theme": "web",
-    "progress": 81,
+    "progress": null,
     "title": {
       "fr": "WIP 04",
       "en": "WIP 04"
@@ -194,9 +282,22 @@
       "en": "Martineau Xavier — TP4"
     },
     "description": {
-      "fr": "Projet à réimaginer, reconstruire ou transformer.",
-      "en": "A project to reimagine, rebuild or transform."
+      "fr": "Un projet web existant conservé comme point de départ pour une éventuelle refonte.",
+      "en": "An existing web project kept as a starting point for a possible redesign."
     },
+    "createdAt": null,
+    "software": [],
+    "ai": { "percentage": null, "usage": null },
+    "nextSteps": [
+      {
+        "fr": "Évaluer le contenu et les fonctionnalités à conserver avant de définir la nouvelle direction.",
+        "en": "Review which content and features to keep before defining a new direction."
+      },
+      {
+        "fr": "Examiner l’interface, l’adaptation mobile et l’accessibilité à retravailler.",
+        "en": "Review the interface, mobile layout and accessibility for potential improvements."
+      }
+    ],
     "references": [
       {
         "label": "GitHub",
@@ -209,6 +310,7 @@
   },
   {
     "id": "abandoned-02",
+    "placeholder": true,
     "slot": "Refonte 02",
     "status": "abandoned",
     "theme": "3d",
@@ -228,6 +330,7 @@
   },
   {
     "id": "abandoned-03",
+    "placeholder": true,
     "slot": "Refonte 03",
     "status": "abandoned",
     "theme": "games",
@@ -247,6 +350,7 @@
   },
   {
     "id": "abandoned-04",
+    "placeholder": true,
     "slot": "Refonte 04",
     "status": "abandoned",
     "theme": "web",

@@ -14,7 +14,7 @@
  *    5. Pages : intro, accueil, hub projets, portfolio, lab, 404
  *    6. Composants de listes : cartes projet, filtres, pages terminés/en cours/refontes
  *    7. Page détail d'un projet (photo, web viewer iframe, références)
- *    8. Visionneuse 3D (dock : modèle, mode, affichage, zones) -> js/viewer.js
+ *    8. Ressources et captures par catégorie
  *    9. Racine (en-tête, navigation, langue) + table des routes
  *   10. Démarrage : chargement de data/projects.json puis rendu
  *
@@ -42,7 +42,7 @@ import {
   setLanguage,
   update,
   useState,
-} from "./runtime.js";
+} from "./runtime.js?v=20";
 
 // --- 2. Textes (traductions) --------------------------------------------------
 // content[langue][clé] : on lit toujours via `t = content[getLanguage()]`.
@@ -139,8 +139,40 @@ var content = {
     reserved: "Prêt à être activé",
     progress: "Progression",
     learnMore: "En savoir plus",
-    references: "Références",
-    viewer3d: "3D Web Viewer",
+    references: "Ressources et références",
+    resourceImages: "Images et captures",
+    resourceVideos: "Vidéos",
+    resourceSvg: "Illustrations SVG",
+    resourceGlb: "Modèles 3D · GLB",
+    resourceFiles: "Autres fichiers",
+    resourceLinks: "Liens et références",
+    projectScreenshot: "Capture du projet",
+    openResource: "Ouvrir",
+    resourceOriginal: "Fichier SVG",
+    resourcePreviewRetry: "Aperçu indisponible · Réessayer",
+    resourcesOpen: "Voir les ressources",
+    resourcesHint: "Captures, fichiers et liens réunis dans une collection.",
+    resourcesBack: "Retour au projet",
+    resourcesLibrary: "Bibliothèque du projet",
+    resourcesItems: "ressources",
+    resourcesCategories: "Explorer les catégories",
+    resourcesDisplay: "Affichage des images",
+    resourcesGrid: "Grille",
+    resourcesCarousel: "Carrousel",
+    resourcesPrevious: "Faire défiler vers la gauche",
+    resourcesNext: "Faire défiler vers la droite",
+    imageViewer: "Visionneuse d’images",
+    imageOpen: "Agrandir",
+    imageClose: "Fermer",
+    imagePrevious: "Image précédente",
+    imageNext: "Image suivante",
+    imageFullscreen: "Plein écran",
+    imageExitFullscreen: "Quitter le plein écran",
+    imageFullscreenError: "Le plein écran n’a pas pu être activé.",
+    previewStart: "Activer l’aperçu",
+    previewStop: "Arrêter l’aperçu",
+    previewHint: "L’aperçu démarre à votre demande et s’arrête lorsque vous quittez cet onglet.",
+    previewOpen: "Ouvrir dans un onglet",
     selected: "Sélectionné",
     chooseStatus: "Choisir les projets",
     backProjects: "Retour aux projets",
@@ -150,6 +182,23 @@ var content = {
       "La structure est prête. Les images, textes et détails pourront être ajoutés plus tard dans le fichier JSON.",
     projectTheme: "Thème",
     projectStatus: "Statut",
+    projectFile: "Fiche du projet",
+    projectDetails: "En un coup d’œil",
+    projectType: "Type de projet",
+    typeGames: "Jeu",
+    typeWeb: "Projet web",
+    type3d: "Projet 3D",
+    createdAt: "Date de création",
+    software: "Logiciels et outils",
+    aiShare: "Part d’IA",
+    aiUsage: "Utilisation de l’IA",
+    toComplete: "À renseigner",
+    noVisual: "Visuel à venir",
+    nextSteps: "Reste à terminer",
+    redesignSteps: "À retravailler",
+    proposedSteps: "Pistes à valider",
+    stepsUnknown: "Les prochaines étapes restent à définir.",
+    noReferences: "Aucune ressource pour le moment",
     experiment: "Expérience à venir",
     footer: "Tous droits réservés — Xavier Martineau — 2026",
     empty: "Aucun slot dans ce filtre",
@@ -244,8 +293,40 @@ var content = {
     reserved: "Ready to activate",
     progress: "Progress",
     learnMore: "Learn more",
-    references: "References",
-    viewer3d: "3D Web Viewer",
+    references: "Resources and references",
+    resourceImages: "Images and screenshots",
+    resourceVideos: "Videos",
+    resourceSvg: "SVG illustrations",
+    resourceGlb: "3D models · GLB",
+    resourceFiles: "Other files",
+    resourceLinks: "Links and references",
+    projectScreenshot: "Project screenshot",
+    openResource: "Open",
+    resourceOriginal: "SVG file",
+    resourcePreviewRetry: "Preview unavailable · Retry",
+    resourcesOpen: "View resources",
+    resourcesHint: "Screenshots, files and links gathered in one collection.",
+    resourcesBack: "Back to project",
+    resourcesLibrary: "Project library",
+    resourcesItems: "resources",
+    resourcesCategories: "Explore categories",
+    resourcesDisplay: "Image layout",
+    resourcesGrid: "Grid",
+    resourcesCarousel: "Carousel",
+    resourcesPrevious: "Scroll left",
+    resourcesNext: "Scroll right",
+    imageViewer: "Image viewer",
+    imageOpen: "Enlarge",
+    imageClose: "Close",
+    imagePrevious: "Previous image",
+    imageNext: "Next image",
+    imageFullscreen: "Full screen",
+    imageExitFullscreen: "Exit full screen",
+    imageFullscreenError: "Full screen could not be activated.",
+    previewStart: "Start preview",
+    previewStop: "Stop preview",
+    previewHint: "The preview starts only when requested and stops when you leave this tab.",
+    previewOpen: "Open in a tab",
     selected: "Selected",
     chooseStatus: "Choose projects",
     backProjects: "Back to projects",
@@ -255,6 +336,23 @@ var content = {
       "The structure is ready. Images, copy and details can be added later in the JSON file.",
     projectTheme: "Theme",
     projectStatus: "Status",
+    projectFile: "Project file",
+    projectDetails: "At a glance",
+    projectType: "Project type",
+    typeGames: "Game",
+    typeWeb: "Web project",
+    type3d: "3D project",
+    createdAt: "Creation date",
+    software: "Software and tools",
+    aiShare: "AI contribution",
+    aiUsage: "How AI was used",
+    toComplete: "Not provided",
+    noVisual: "Visual coming soon",
+    nextSteps: "What remains",
+    redesignSteps: "To revisit",
+    proposedSteps: "Ideas to validate",
+    stepsUnknown: "The next steps are yet to be defined.",
+    noReferences: "No resources yet",
     experiment: "Experiment to come",
     footer: "All rights reserved — Xavier Martineau — 2026",
     empty: "No slots in this filter",
@@ -276,6 +374,13 @@ var paths = [
 var navTones = ["blue", "indigo", "teal", "green", "orange", "red", "violet"];
 // Liste des projets, remplie au démarrage depuis data/projects.json
 var projects = [];
+// Un aperçu externe ne se charge qu'après une action explicite.
+var webPreviewActive = false;
+var imagePreviewIndex = -1;
+var imagePreviewOpen = false;
+var imageFullscreenError = false;
+var imagePreviewTrigger = null;
+var resourceImageLayout = "grid";
 // true pendant 1,6 s après un clic sur « Copier XM » (affiche « Copié »)
 var copied = false;
 // Compatibilité avec le code issu du build Figma (ne pas supprimer)
@@ -1343,7 +1448,7 @@ function PageHeading({
 
 /**
  * Carte d'un projet : statut, photo (ou emplacement vide), titre, thème,
- * progression et actions (détail, web viewer, 3D).
+ * progression et actions (détail et ressources).
  * @param {Object} project  Entrée de data/projects.json
  * @param {number} index    Position (affichée « XM / 0N »)
  * @param {Object} t        Textes traduits
@@ -1355,6 +1460,11 @@ function ProjectSlot({ project, index, t, language }) {
   return JSX("article", {
     className: `xm-card-slot is-${status}`,
     children: [
+      JSX(Link, {
+        className: "xm-card-hit",
+        to: `/projets/${project.id}`,
+        "aria-label": `${t.learnMore} : ${project.title[language]}`,
+      }),
       JSX("div", { className: "xm-card-specular" }),
       JSX("div", {
         className: "xm-card-top",
@@ -1400,7 +1510,7 @@ function ProjectSlot({ project, index, t, language }) {
                     JSX("span", { children: "+" }),
                   ],
                 }),
-                JSX("small", { children: t.available }),
+                JSX("small", { children: project.placeholder ? t.available : t.noVisual }),
               ],
         ],
       }),
@@ -1410,7 +1520,7 @@ function ProjectSlot({ project, index, t, language }) {
           JSX("div", {
             children: [
               JSX("h3", { children: project.title[language] }),
-              JSX("p", { children: t.reserved }),
+              JSX("p", { children: project.placeholder ? t.reserved : project.description[language] }),
             ],
           }),
           JSX("span", { className: "xm-theme-tag", children: themeLabel }),
@@ -1457,12 +1567,8 @@ function ProjectSlot({ project, index, t, language }) {
             className: "xm-card-action-links",
             children: [
               JSX(Link, {
-                to: `/projets/${project.id}#references`,
+                to: `/projets/${project.id}/ressources`,
                 children: t.references,
-              }),
-              JSX(Link, {
-                to: `/projets/${project.id}/3d`,
-                children: t.viewer3d,
               }),
             ],
           }),
@@ -1626,8 +1732,8 @@ function AllProjectsPage() {
 // --- 7. Page détail d'un projet ------------------------------------------------------
 /**
  * Détail d'un projet. L'identifiant vient de l'URL (?id=done-01).
- * Affiche photo, description, web viewer (iframe `webviewer`), références
- * (liens GitHub) et le bouton vers la visionneuse 3D si `model3d` existe.
+ * Affiche la fiche bilingue, les pistes à valider et les médias du projet.
+ * Les champs absents restent explicitement à renseigner, y compris pour l'IA.
  */
 function ProjectDetailPage() {
   const { language, t } = outletContext();
@@ -1642,8 +1748,20 @@ function ProjectDetailPage() {
       : project.status === "wip"
         ? t.wip
         : t.abandonedSingle;
+  const projectType = {
+    games: t.typeGames,
+    web: t.typeWeb,
+    "3d": t.type3d,
+  }[project.theme] || project.theme;
+  const details = [
+    [t.projectType, projectType],
+    [t.createdAt, project.createdAt || t.toComplete],
+    [t.software, project.software?.length ? project.software.join(" · ") : t.toComplete],
+    [t.aiShare, project.ai?.percentage != null ? `${project.ai.percentage}%` : t.toComplete],
+    [t.aiUsage, project.ai?.usage?.[language] || t.toComplete],
+  ];
   return JSX("section", {
-    className: "xm-page xm-detail-page",
+    className: `xm-page xm-detail-page is-${project.status}`,
     children: [
       JSX(PageRail, {
         label: "XM / PROJECT FILE",
@@ -1685,7 +1803,7 @@ function ProjectDetailPage() {
                   JSX("strong", { children: themeLabel }),
                 ],
               }),
-              project.progress !== null &&
+              project.progress != null &&
                 JSX("span", {
                   children: [
                     JSX("small", { children: t.progress }),
@@ -1721,21 +1839,55 @@ function ProjectDetailPage() {
                         JSX("span", { children: "+" }),
                       ],
                     }),
-                    JSX("small", { children: t.projectContent }),
+                    JSX("small", { children: project.placeholder ? t.projectContent : t.noVisual }),
                   ],
             ],
           }),
           JSX("div", {
-            className: "xm-detail-empty",
+            className: "xm-detail-empty xm-project-facts",
             children: [
-              JSX("span", { children: "JSON / READY" }),
-              JSX("h2", { children: t.projectEmptyTitle }),
-              JSX("p", { children: t.projectEmptyText }),
-              JSX("code", { children: "data/projects.json" }),
+              JSX("span", { children: t.projectFile }),
+              JSX("h2", { children: t.projectDetails }),
+              JSX("dl", {
+                children: details.map(([label, value]) =>
+                  JSX("div", {
+                    className: "xm-project-fact",
+                    children: [
+                      JSX("dt", { children: label }),
+                      JSX("dd", { children: value }),
+                    ],
+                  }, label),
+                ),
+              }),
             ],
           }),
         ],
       }),
+      project.status !== "done" &&
+        JSX("section", {
+          className: "xm-project-next",
+          children: [
+            JSX("div", {
+              children: [
+                JSX("span", { className: "xm-section-kicker", children: t.proposedSteps }),
+                JSX("h2", { children: project.status === "wip" ? t.nextSteps : t.redesignSteps }),
+              ],
+            }),
+            project.nextSteps?.length
+              ? JSX("ul", {
+                  children: project.nextSteps.map((step, index) =>
+                    JSX("li", {
+                      children: [
+                        JSX("span", { "aria-hidden": "true", children: pad(index + 1) }),
+                        JSX("p", { children: step[language] }),
+                      ],
+                    }, index),
+                  ),
+                })
+              : JSX("p", { className: "xm-project-next-empty", children: t.stepsUnknown }),
+          ],
+        }),
+      JSX(ProjectResourcesLink, { project, t }),
       project.webviewer &&
         JSX("section", {
           id: "webviewer",
@@ -1744,364 +1896,438 @@ function ProjectDetailPage() {
             JSX("header", {
               children: [
                 JSX("span", { children: ["XM / WEB VIEWER"] }),
-                JSX("a", {
-                  href: project.webviewer,
-                  target: "_blank",
-                  rel: "noreferrer",
+                JSX("div", {
+                  className: "xm-web-viewer-actions",
                   children: [
-                    language === "fr"
-                      ? "Ouvrir dans un onglet"
-                      : "Open in a tab",
-                    JSX(ArrowIcon, {}),
+                    JSX("button", {
+                      type: "button",
+                      "aria-pressed": webPreviewActive,
+                      onClick: () => {
+                        webPreviewActive = !webPreviewActive;
+                        update();
+                      },
+                      children: webPreviewActive ? t.previewStop : t.previewStart,
+                    }),
+                    JSX("a", {
+                      href: project.webviewer,
+                      target: "_blank",
+                      rel: "noreferrer",
+                      children: [t.previewOpen, JSX(ArrowIcon, {})],
+                    }),
                   ],
                 }),
               ],
             }),
-            JSX("iframe", {
-              src: project.webviewer,
-              title: project.title[language],
-              loading: "lazy",
-              allowfullscreen: true,
+            webPreviewActive
+              ? JSX("iframe", {
+                  src: project.webviewer,
+                  title: project.title[language],
+                  allowfullscreen: true,
+                })
+              : JSX("p", { className: "xm-web-viewer-hint", children: t.previewHint }),
+          ],
+        }),
+    ],
+  });
+}
+
+// --- 8. Ressources et captures -------------------------------------------------------
+function resourceUrl(url) {
+  return /^https?:\/\//i.test(url) ? url : assetUrl(url);
+}
+
+function openResourceImage(index, trigger) {
+  webPreviewActive = false;
+  imagePreviewIndex = index;
+  imageFullscreenError = false;
+  imagePreviewTrigger = trigger;
+  update();
+  document.getElementById("image-viewer").showModal();
+  imagePreviewOpen = true;
+}
+
+function syncResourceCarousels() {
+  document.querySelectorAll(".xm-resource-group.is-carousel").forEach((group) => {
+    const track = group.querySelector(".xm-resource-grid");
+    const previous = group.querySelector(".xm-carousel-previous");
+    const next = group.querySelector(".xm-carousel-next");
+    if (!track || !previous || !next) return;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  });
+}
+
+function scrollResourceCarousel(event, direction) {
+  const track = event.target.closest(".xm-resource-group").querySelector(".xm-resource-grid");
+  const card = track.querySelector(".xm-resource-card");
+  if (!card) return;
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+  const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior });
+}
+
+function ProjectResourcesLink({ project, t }) {
+  return JSX("section", {
+    id: "references",
+    className: "xm-resources",
+    children: JSX("div", {
+      className: "xm-resources-summary",
+      children: [
+        JSX("div", {
+          children: [
+            JSX("span", { className: "xm-section-kicker", children: "XM / COLLECTION" }),
+            JSX("h2", { children: t.references }),
+            JSX("p", { children: t.resourcesHint }),
+          ],
+        }),
+        JSX(Link, {
+          className: "xm-resources-open",
+          to: `/projets/${project.id}/ressources`,
+          children: [t.resourcesOpen, JSX(ArrowIcon, {})],
+        }),
+      ],
+    }),
+  });
+}
+
+function ProjectResourcesPage() {
+  const { language, t } = outletContext();
+  const id = new URLSearchParams(location.search).get("id");
+  const project = projects.find((item) => item.id === id);
+  if (!project) return JSX(NotFound, {});
+  return JSX("section", {
+    className: `xm-page xm-detail-page xm-resources-page is-${project.status}`,
+    children: [
+      JSX(PageRail, { label: "XM / COLLECTION", number: project.slot.replace(/\D/g, "") }),
+      JSX(Link, {
+        className: "xm-detail-back",
+        to: `/projets/${project.id}`,
+        children: [JSX("span", { children: "←" }), t.resourcesBack],
+      }),
+      JSX("header", {
+        className: "xm-detail-header",
+        children: JSX("div", {
+          children: [
+            JSX("span", { className: "xm-section-kicker", children: t.references }),
+            JSX("h1", { children: project.title[language] }),
+            JSX("p", { children: t.resourcesHint }),
+          ],
+        }),
+      }),
+      JSX(ProjectResources, { project, language, t }),
+    ],
+  });
+}
+
+/** Regroupe les médias et les liens sans charger les modèles 3D dans le navigateur. */
+function ProjectResources({ project, language, t }) {
+  const resources = [
+    ...(project.image
+      ? [{ type: "image", label: `${t.projectScreenshot} — ${project.title[language]}`, url: project.image }]
+      : []),
+    ...(project.resources || []),
+    ...(project.model3d?.src
+      ? [{ type: "glb", label: project.title, url: project.model3d.src }]
+      : []),
+    ...(project.model3d?.models || []).map((model) => ({
+      type: "glb", label: model.label, url: model.src,
+    })),
+    ...(project.references || []).map((reference) => ({
+      type: "link", label: reference.label, url: reference.url,
+    })),
+  ];
+  const groups = [
+    ["image", t.resourceImages], ["video", t.resourceVideos],
+    ["svg", t.resourceSvg], ["glb", t.resourceGlb],
+    ["file", t.resourceFiles], ["link", t.resourceLinks],
+  ];
+  const knownTypes = groups.map(([type]) => type);
+  const populatedGroups = groups.map(([type, title]) => ({
+    type,
+    title,
+    items: resources.filter((resource) =>
+      type === "file"
+        ? resource.type === "file" || !knownTypes.includes(resource.type)
+        : resource.type === type,
+    ),
+  })).filter((group) => group.items.length);
+  const images = resources.filter((item) => item.type === "image" || item.type === "svg");
+  const currentImage = images[imagePreviewIndex];
+  const labelFor = (item) => typeof item.label === "string" ? item.label : item.label[language];
+  const changeImage = (direction) => {
+    imagePreviewIndex = (imagePreviewIndex + direction + images.length) % images.length;
+    update();
+  };
+  requestAnimationFrame(() => {
+    if (resourceImageLayout === "carousel") syncResourceCarousels();
+    document.querySelectorAll("button.xm-resource-preview img").forEach((image) => {
+      if (image.complete && image.currentSrc && !image.naturalWidth) {
+        const preview = image.closest("button");
+        preview.classList.add("has-load-error");
+        preview.setAttribute("aria-label", preview.dataset.retryLabel);
+      }
+    });
+  });
+  return JSX("section", {
+    className: "xm-resources xm-resources-library",
+    children: [
+      JSX("div", {
+        className: "xm-resources-collection",
+        children: [
+          JSX("div", {
+            className: "xm-library-heading",
+            children: [
+              JSX("div", {
+                children: [
+                  JSX("span", { className: "xm-library-eyebrow", children: "XM / LIBRARY" }),
+                  JSX("h2", { children: t.resourcesLibrary }),
+                ],
+              }),
+              JSX("span", { className: "xm-library-total", children: [pad(resources.length), " ", t.resourcesItems] }),
+            ],
+          }),
+          resources.length
+            ? [
+              JSX("nav", {
+                className: "xm-library-categories",
+                "aria-label": t.resourcesCategories,
+                children: populatedGroups.map(({ type, title, items }) =>
+                  JSX("a", {
+                    href: `#resource-${type}`,
+                    children: [title, JSX("span", { children: pad(items.length) })],
+                  }, type),
+                ),
+              }),
+              images.length > 0 && JSX("div", {
+                className: "xm-library-display",
+                children: [
+                  JSX("span", { children: t.resourcesDisplay }),
+                  JSX("div", {
+                    className: "xm-layout-switch",
+                    role: "group",
+                    "aria-label": t.resourcesDisplay,
+                    children: [
+                      ["grid", t.resourcesGrid, "▦"],
+                      ["carousel", t.resourcesCarousel, "↔"],
+                    ].map(([layout, label, icon]) => JSX("button", {
+                      type: "button",
+                      "aria-pressed": resourceImageLayout === layout,
+                      onClick: () => { resourceImageLayout = layout; update(); },
+                      children: [JSX("span", { "aria-hidden": "true", children: icon }), label],
+                    }, layout)),
+                  }),
+                ],
+              }),
+              populatedGroups.map(({ type, title, items }) => {
+                const isVisual = type === "image" || type === "svg";
+                const carousel = isVisual && resourceImageLayout === "carousel";
+                return JSX("section", {
+                  id: `resource-${type}`,
+                  className: `xm-resource-group${carousel ? " is-carousel" : ""}`,
+                  children: [
+                    JSX("div", {
+                      className: "xm-resource-group-heading",
+                      children: [
+                        JSX("h3", { children: [title, JSX("span", { children: pad(items.length) })] }),
+                        carousel && items.length > 1 && JSX("div", {
+                          className: "xm-carousel-controls",
+                          children: [
+                            JSX("button", {
+                              type: "button", className: "xm-carousel-previous",
+                              "aria-label": `${t.resourcesPrevious} : ${title}`,
+                              onClick: (event) => scrollResourceCarousel(event, -1), children: "←",
+                            }),
+                            JSX("button", {
+                              type: "button", className: "xm-carousel-next",
+                              "aria-label": `${t.resourcesNext} : ${title}`,
+                              onClick: (event) => scrollResourceCarousel(event, 1), children: "→",
+                            }),
+                          ],
+                        }),
+                      ],
+                    }),
+                    JSX("div", {
+                      className: "xm-resource-grid",
+                      children: items.map((item) => {
+                        const label = labelFor(item);
+                        const url = resourceUrl(item.url);
+                        const isImage = type === "image" || type === "svg";
+                        const showImage = (event) => {
+                          const trigger = event.target.closest("button");
+                          const preview = trigger.closest(".xm-resource-card").querySelector("button.xm-resource-preview");
+                          if (preview.classList.contains("has-load-error")) {
+                            const image = preview.querySelector("img");
+                            const retryUrl = new URL(resourceUrl(item.preview || item.url));
+                            retryUrl.searchParams.set("retry", Date.now());
+                            image.src = retryUrl.href;
+                            return;
+                          }
+                          openResourceImage(images.indexOf(item), trigger);
+                        };
+                        return JSX("article", {
+                          className: `xm-resource-card${isVisual || type === "video" ? " has-preview" : " is-file"}`,
+                          "data-type": type,
+                          children: [
+                            isImage && JSX("button", {
+                              type: "button",
+                              className: "xm-resource-preview",
+                              "aria-label": `${t.imageOpen} : ${label}`,
+                              "data-preview-label": `${t.imageOpen} : ${label}`,
+                              "data-retry-label": `${t.resourcePreviewRetry} : ${label}`,
+                              onClick: showImage,
+                              children: [
+                                JSX("img", { loading: "lazy", src: resourceUrl(item.preview || item.url), alt: label }),
+                                JSX("span", { className: "xm-resource-preview-error", children: t.resourcePreviewRetry }),
+                              ],
+                            }),
+                            type === "video" && JSX("video", {
+                              className: "xm-resource-preview",
+                              src: url, controls: true, preload: "none", "aria-label": label,
+                            }),
+                            JSX("div", {
+                              className: "xm-resource-info",
+                              children: [
+                                JSX("div", {
+                                  children: [
+                                    JSX("small", { children: type.toUpperCase() }),
+                                    JSX("span", { children: label }),
+                                  ],
+                                }),
+                                isImage
+                                  ? JSX("div", {
+                                      className: "xm-resource-actions",
+                                      children: [
+                                        JSX("button", { type: "button", onClick: showImage, children: t.imageOpen }),
+                                        type === "svg" && JSX("a", {
+                                          href: url, target: "_blank", rel: "noreferrer",
+                                          "aria-label": `${t.resourceOriginal} : ${label}`,
+                                          children: t.resourceOriginal,
+                                        }),
+                                      ],
+                                    })
+                                  : JSX("a", {
+                                      href: url, target: "_blank", rel: "noreferrer",
+                                      children: [t.openResource, JSX(ArrowIcon, {})],
+                                    }),
+                              ],
+                            }),
+                          ],
+                        }, `${type}-${item.url}`);
+                      }),
+                    }),
+                  ],
+                }, type);
+              }),
+            ]
+            : JSX("p", { className: "xm-resource-empty", children: t.noReferences }),
+        ],
+      }),
+      JSX("dialog", {
+        id: "image-viewer",
+        className: "xm-image-viewer",
+        open: imagePreviewOpen,
+        "aria-label": t.imageViewer,
+        children: currentImage && JSX("div", {
+          id: "image-viewer-screen",
+          className: "xm-image-viewer-screen",
+          children: [
+            JSX("header", {
+              children: [
+                JSX("span", { children: [`${imagePreviewIndex + 1} / ${images.length}`, " · ", labelFor(currentImage)] }),
+                JSX("div", {
+                  children: [
+                    document.fullscreenEnabled && JSX("button", {
+                      type: "button",
+                      onClick: async () => {
+                        try {
+                          if (document.fullscreenElement) await document.exitFullscreen();
+                          else await document.getElementById("image-viewer-screen").requestFullscreen();
+                          imageFullscreenError = false;
+                        } catch (error) {
+                          console.error("Fullscreen unavailable:", error);
+                          imageFullscreenError = true;
+                        }
+                        update();
+                      },
+                      children: document.fullscreenElement ? t.imageExitFullscreen : t.imageFullscreen,
+                    }),
+                    JSX("button", {
+                      type: "button", autofocus: true,
+                      onClick: () => document.getElementById("image-viewer").close(),
+                      children: ["× ", t.imageClose],
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            imageFullscreenError && JSX("p", { role: "alert", children: t.imageFullscreenError }),
+            JSX("div", {
+              className: "xm-image-viewer-stage",
+              children: [
+                images.length > 1 && JSX("button", {
+                  type: "button", className: "xm-image-previous", "aria-label": t.imagePrevious,
+                  onClick: () => changeImage(-1), children: "←",
+                }),
+                JSX("img", { src: resourceUrl(currentImage.preview || currentImage.url), alt: labelFor(currentImage) }),
+                images.length > 1 && JSX("button", {
+                  type: "button", className: "xm-image-next", "aria-label": t.imageNext,
+                  onClick: () => changeImage(1), children: "→",
+                }),
+              ],
             }),
           ],
         }),
-      JSX("section", {
-        id: "references",
-        className: "xm-detail-references",
-        children: [
-          JSX("div", {
-            children: [
-              JSX("span", {
-                className: "xm-section-kicker",
-                children: t.references,
-              }),
-              JSX("h2", { children: t.references }),
-            ],
-          }),
-          JSX("div", {
-            className: "xm-reference-actions",
-            children: [
-              project.references?.length
-                ? project.references.map((reference) =>
-                    JSX(
-                      "a",
-                      {
-                        href: reference.url,
-                        target: "_blank",
-                        rel: "noreferrer",
-                        children: [reference.label, JSX(ArrowIcon, {})],
-                      },
-                      reference.url,
-                    ),
-                  )
-                : JSX("span", { children: "JSON / EMPTY" }),
-              JSX(Link, {
-                to: `/projets/${project.id}/3d`,
-                children: [t.viewer3d, JSX(ArrowIcon, {})],
-              }),
-            ],
-          }),
-        ],
-      }),
-    ],
-  });
-}
-
-// --- 8. Visionneuse 3D -----------------------------------------------------------------
-// La scène three.js vit dans js/viewer.js (chargé à la demande, voir la fin du fichier).
-// Ici : l'interface autour (en-tête, statistiques, aide, dock de contrôles).
-
-// Textes propres à la visionneuse
-const viewerLabels = {
-  fr: {
-    back: "Retour au projet",
-    viewer: "Visualiseur 3D",
-    meshes: "Meshes",
-    textures: "Textures",
-    triangles: "Triangles",
-    hint: "Glisser pour tourner · Molette pour zoomer",
-    placeholder: "Aucun modèle lié · aperçu technique temporaire",
-  },
-  en: {
-    back: "Back to project",
-    viewer: "3D Viewer",
-    meshes: "Meshes",
-    textures: "Textures",
-    triangles: "Triangles",
-    hint: "Drag to rotate · Scroll to zoom",
-    placeholder: "No model linked · temporary technical preview",
-  },
-};
-var viewerStats = { meshes: 0, textures: 0, triangles: 0 }; // stats du modèle affiché
-var viewerApi = null; // API retournée par initViewer (null tant que viewer.js n'est pas chargé)
-var viewerZones = []; // zones de visite du modèle (noeuds Spawn_* du .glb)
-var viewerMode = "walk"; // "walk" (visite) ou "orbit" (vue d'ensemble)
-var activeZone = null; // id de la zone sélectionnée
-var activeModel = null; // src du .glb sélectionné (null = le premier)
-var modelLoading = false; // true pendant le chargement d'un .glb (affiche l'overlay)
-var viewerProgress = 0; // avancement du téléchargement (0..1) pour la barre de chargement
-
-// Options d'affichage du dock : [clé, libellé FR, libellé EN].
-// La clé correspond à viewerApi.options[clé] (voir viewer.js).
-var viewerToggles = [
-  ["textures", "Textures", "Textures"],
-  ["wireframe", "Fil de fer", "Wireframe"],
-  ["lights", "Lumières du modèle", "Model lights"],
-  ["fullbright", "Pleine lumière", "Full bright"],
-  ["outdoor", "Ciel et extérieur", "Sky & outdoors"],
-  ["grid", "Grille (vue d'ensemble)", "Grid (overview)"],
-];
-
-/** Inverse une option d'affichage (textures, fil de fer...) puis rafraîchit le dock. */
-function toggleOption(key) {
-  viewerApi.setOption(key, !viewerApi.options[key]);
-  update();
-}
-
-/** Bouton du dock ; la classe `is-active` met en surbrillance l'état actif. */
-function dockButton(label, active, onClick) {
-  return JSX("button", {
-    type: "button",
-    className: active ? "is-active" : "",
-    onClick,
-    children: label,
-  });
-}
-
-/** Section du dock : titre + conteneur de boutons (className = disposition CSS). */
-function dockSection(title, className, children) {
-  return JSX("section", {
-    className: "xm-dock-section",
-    children: [
-      JSX("h4", { children: title }),
-      JSX("div", { className, children }),
-    ],
-  });
-}
-
-/** Change de mode : "walk" (visite) ou "orbit" (vue d'ensemble). */
-function setViewerMode(next) {
-  viewerMode = next;
-  activeZone = null;
-  viewerApi?.setMode(next);
-  update();
-}
-
-/** Téléporte le visiteur dans une zone et passe en mode visite. */
-function goToZone(zone) {
-  viewerMode = "walk";
-  activeZone = zone.id;
-  viewerApi?.goTo(zone.id);
-  update();
-}
-
-/** Callback de viewer.js : reçoit la liste des zones après chaque chargement de modèle. */
-function onZonesLoaded(list) {
-  viewerZones = list;
-  // Avec des zones on démarre en visite, sinon (placeholder) en vue d'ensemble
-  viewerMode = list.length ? "walk" : "orbit";
-  activeZone = list[0]?.id ?? null;
-}
-
-/** Charge un autre .glb choisi dans le dock (affiche « Chargement » pendant ce temps). */
-function selectModel(model) {
-  if (!viewerApi || model.src === activeModel) return;
-  activeModel = model.src;
-  modelLoading = true;
-  viewerProgress = 0;
-  update();
-  viewerApi.load(model.src, () => {
-    modelLoading = false;
-    update();
-  });
-}
-
-/**
- * Page « Visualiseur 3D » (route /projets/3d?id=...).
- * Disposition : en-tête, puis la scène avec par-dessus :
- *   - stats en haut à gauche, aide en bas à gauche,
- *   - un unique « dock » à droite (Modèle / Mode / Affichage / Zones),
- * pour que rien ne se chevauche. Le <canvas> est ajouté par viewer.js dans
- * .xm-viewer-canvas (marqué keepChildren pour que le rendu ne l'efface pas).
- */
-function Project3DViewer() {
-  const language = getLanguage();
-  const text = viewerLabels[language];
-  const project = projects.find(
-    (item) => item.id === new URLSearchParams(location.search).get("id"),
-  );
-  if (!project)
-    return JSX("div", {
-      className: "xm-viewer-loading",
-      children: [
-        JSX("span", { children: "404 / 3D SIGNAL LOST" }),
-        JSX(Link, { to: "/projets", children: "Portfolio" }),
-      ],
-    });
-  return JSX("section", {
-    className: "xm-viewer-page",
-    children: [
-      JSX("header", {
-        className: "xm-viewer-header",
-        children: [
-          JSX(Link, {
-            to: `/projets/${project.id}`,
-            children: ["← ", text.back],
-          }),
-          JSX("div", {
-            children: [
-              JSX("span", { children: ["XM / ", text.viewer] }),
-              JSX("strong", { children: project.title[language] }),
-            ],
-          }),
-          JSX("span", {
-            className: "xm-viewer-live",
-            children: [JSX("i", {}), "WEBGL / LIVE"],
-          }),
-        ],
-      }),
-      JSX("div", {
-        className: "xm-viewer-stage",
-        children: [
-          JSX("div", { className: "xm-viewer-canvas", keepChildren: true }),
-          JSX("div", {
-            className: "xm-viewer-corners",
-            "aria-hidden": "true",
-            children: [JSX("i", {}), JSX("i", {}), JSX("i", {}), JSX("i", {})],
-          }),
-          JSX("aside", {
-            className: "xm-viewer-stats",
-            children: [
-              JSX("span", { children: "MODEL / DATA" }),
-              JSX("dl", {
-                children: [
-                  ["meshes", text.meshes],
-                  ["textures", text.textures],
-                  ["triangles", text.triangles],
-                ].map(([key, label]) =>
-                  JSX("div", {
-                    children: [
-                      JSX("dt", { children: label }),
-                      JSX("dd", {
-                        children: viewerStats[key].toLocaleString(),
-                      }),
-                    ],
-                  }),
-                ),
-              }),
-            ],
-          }),
-          JSX("div", {
-            className: "xm-viewer-hint",
-            children:
-              viewerMode === "walk"
-                ? language === "fr"
-                  ? "Cliquer pour regarder · ZQSD / flèches pour marcher · Espace / C monter-descendre · Maj courir · Échap libérer la souris"
-                  : "Click to look · WASD / arrows to move · Space / C up-down · Shift to run · Esc to release mouse"
-                : text.hint,
-          }),
-          JSX("aside", {
-            className: "xm-dock",
-            children: [
-              project.model3d?.models?.length > 1 &&
-                dockSection(
-                  language === "fr" ? "Modèle" : "Model",
-                  "xm-dock-row",
-                  project.model3d.models.map((model) =>
-                    dockButton(
-                      model.label[language],
-                      model.src ===
-                        (activeModel ?? project.model3d.models[0].src),
-                      () => selectModel(model),
-                    ),
-                  ),
-                ),
-              viewerZones.length > 0 &&
-                dockSection(
-                  language === "fr" ? "Mode" : "Mode",
-                  "xm-dock-row",
-                  [
-                    dockButton(
-                      language === "fr" ? "Visite" : "Walk",
-                      viewerMode === "walk",
-                      () => setViewerMode("walk"),
-                    ),
-                    dockButton(
-                      language === "fr" ? "Vue d'ensemble" : "Overview",
-                      viewerMode === "orbit",
-                      () => setViewerMode("orbit"),
-                    ),
-                  ],
-                ),
-              viewerApi &&
-                dockSection(
-                  language === "fr" ? "Affichage" : "Display",
-                  "xm-dock-grid",
-                  viewerToggles.map(([key, fr, en]) =>
-                    dockButton(
-                      language === "fr" ? fr : en,
-                      viewerApi.options[key],
-                      () => toggleOption(key),
-                    ),
-                  ),
-                ),
-              viewerZones.length > 0 &&
-                dockSection(
-                  "Zones",
-                  "xm-dock-list",
-                  viewerZones.map((zone) =>
-                    dockButton(
-                      zone.label,
-                      viewerMode === "walk" && activeZone === zone.id,
-                      () => goToZone(zone),
-                    ),
-                  ),
-                ),
-            ],
-          }),
-          !(project.model3d?.src || project.model3d?.models?.length) &&
-            JSX("div", {
-              className: "xm-viewer-placeholder",
-              children: text.placeholder,
-            }),
-          // Avertissement de performance, toujours visible sous les statistiques
-          JSX("p", {
-            className: "xm-viewer-warning",
-            children:
-              language === "fr"
-                ? "⚠ Modèle lourd : l'affichage peut ralentir (lag) selon votre ordinateur."
-                : "⚠ Heavy model: performance may lag depending on your computer.",
-          }),
-          // Écran de chargement : spinner + pourcentage + barre
-          modelLoading &&
-            JSX("div", {
-              className: "xm-model-loading",
-              children: [
-                JSX("div", { className: "xm-spinner" }),
-                JSX("span", {
-                  children:
-                    (language === "fr"
-                      ? "Chargement du modèle… "
-                      : "Loading model… ") +
-                    (viewerProgress > 0
-                      ? Math.round(viewerProgress * 100) + " %"
-                      : ""),
-                }),
-                JSX("div", {
-                  className: "xm-load-bar",
-                  children: JSX("i", {
-                    style: { width: `${Math.round(viewerProgress * 100)}%` },
-                  }),
-                }),
-              ],
-            }),
-        ],
       }),
     ],
   });
 }
 
 // --- 9. Racine de l'application -----------------------------------------------------------
+/** Les pages à identifiant partagent un HTML ; le navigateur complète leurs métadonnées. */
+function updateProjectMetadata(language) {
+  if (!["/projets/detail", "/projets/ressources", "/projets/3d"].includes(route)) return;
+  const project = projects.find((item) => item.id === new URLSearchParams(location.search).get("id"));
+  const isResources = route === "/projets/ressources";
+  const title = project
+    ? `${isResources ? (language === "fr" ? "Ressources — " : "Resources — ") : ""}${project.title[language]} — Portfolio XM`
+    : (language === "fr" ? "Projet introuvable — Portfolio XM" : "Project not found — Portfolio XM");
+  const description = project
+    ? (isResources
+        ? (language === "fr"
+            ? `Images, fichiers et références du projet ${project.title[language]}.`
+            : `Images, files and references for ${project.title[language]}.`)
+        : project.description[language])
+    : (language === "fr" ? "Ce projet est introuvable." : "This project could not be found.");
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('meta[name="robots"]').content =
+    project && !project.placeholder && route !== "/projets/3d" ? "index, follow" : "noindex, follow";
+  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+    document.querySelector(selector).content = title;
+  }
+  for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    document.querySelector(selector).content = description;
+  }
+  if (project && !project.placeholder && route !== "/projets/3d") {
+    const filename = isResources ? "projet-ressources.html" : "projet.html";
+    const url = `https://xaviermartineau.github.io/portfolio_personel_xm/html/${filename}?id=${encodeURIComponent(project.id)}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = url;
+    let openGraphUrl = document.querySelector('meta[property="og:url"]');
+    if (!openGraphUrl) {
+      openGraphUrl = document.createElement("meta");
+      openGraphUrl.setAttribute("property", "og:url");
+      document.head.appendChild(openGraphUrl);
+    }
+    openGraphUrl.content = url;
+  }
+}
+
 /**
  * Squelette commun à toutes les pages : fond animé, en-tête (logo, menu,
  * bouton Copier, FR/EN) — masqué sur l'intro — et zone principale `page()`.
@@ -2109,6 +2335,7 @@ function Project3DViewer() {
 function Root() {
   const language = getLanguage();
   const t = content[language];
+  updateProjectMetadata(language);
   const isIntro = route === "/";
   // Copie « XM — <url du site> » dans le presse-papiers (avec repli pour vieux navigateurs)
   const handleCopy = async () => {
@@ -2230,10 +2457,11 @@ const pages = {
   "/projets": ProjectHubPage,
   "/projets/liste": AllProjectsPage,
   "/projets/detail": ProjectDetailPage,
+  "/projets/ressources": ProjectResourcesPage,
   "/termines": () => ProjectsPage({ status: "done" }),
   "/en-cours": () => ProjectsPage({ status: "wip" }),
   "/refontes": () => ProjectsPage({ status: "abandoned" }),
-  "/projets/3d": Project3DViewer,
+  "/projets/3d": ProjectDetailPage,
   "/lab": LabPage,
   "/404": NotFound,
 };
@@ -2266,33 +2494,62 @@ try {
   console.error(error);
 }
 
-// Premier rendu dans <div id="root">. Sur la page 3D, l'écran de chargement est affiché dès le départ.
-if (route === "/projets/3d") modelLoading = true;
+// Premier rendu dans <div id="root">.
 mount(document.getElementById("root"), Root);
-
-// Sur la page 3D uniquement : import dynamique de viewer.js (three.js est lourd).
-// Le suffixe ?v=7 force le navigateur à recharger le fichier après une modification
-// (à incrémenter, ainsi que dans les HTML, quand on change le code).
-if (route === "/projets/3d") {
-  const canvas = document.querySelector(".xm-viewer-canvas");
-  const project = projects.find(
-    (item) => item.id === new URLSearchParams(location.search).get("id"),
-  );
-  if (canvas && project) {
-    const { initViewer } = await import("./viewer.js?v=7");
-    viewerApi = initViewer(
-      canvas,
-      project,
-      (stats) => {
-        viewerStats = stats;
-        modelLoading = false; // le modèle (ou le placeholder) est prêt
-        update();
-      },
-      onZonesLoaded,
-      (ratio) => {
-        viewerProgress = ratio;
-        update();
-      },
-    );
+function stopBackgroundMedia() {
+  document.querySelectorAll("video, audio").forEach((media) => media.pause());
+  if (webPreviewActive) {
+    webPreviewActive = false;
+    update();
   }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopBackgroundMedia();
+});
+window.addEventListener("pagehide", stopBackgroundMedia);
+document.addEventListener("error", (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement)) return;
+  const preview = image.closest("button.xm-resource-preview");
+  if (!preview) return;
+  console.error("Resource preview unavailable:", image.currentSrc || image.src);
+  preview.classList.add("has-load-error");
+  preview.setAttribute("aria-label", preview.dataset.retryLabel);
+}, true);
+document.addEventListener("load", (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement)) return;
+  const preview = image.closest("button.xm-resource-preview");
+  if (!preview) return;
+  preview.classList.remove("has-load-error");
+  preview.setAttribute("aria-label", preview.dataset.previewLabel);
+}, true);
+document.addEventListener("scroll", (event) => {
+  if (event.target.classList?.contains("xm-resource-grid")) syncResourceCarousels();
+}, true);
+window.addEventListener("resize", syncResourceCarousels);
+document.addEventListener("close", (event) => {
+  if (event.target.id !== "image-viewer") return;
+  imagePreviewOpen = false;
+  imagePreviewIndex = -1;
+  update();
+  if (imagePreviewTrigger?.isConnected) imagePreviewTrigger.focus();
+  imagePreviewTrigger = null;
+}, true);
+document.addEventListener("fullscreenchange", () => {
+  if (imagePreviewOpen) update();
+});
+document.addEventListener("keydown", (event) => {
+  if (!imagePreviewOpen || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "Escape" && !document.fullscreenElement) {
+    event.preventDefault();
+    document.getElementById("image-viewer").close();
+  } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    document.querySelector(event.key === "ArrowLeft" ? ".xm-image-previous" : ".xm-image-next")?.click();
+  }
+});
+// La cible n'existe qu'après le chargement asynchrone des projets.
+if (location.hash === "#references") {
+  document.getElementById("references")?.scrollIntoView();
 }

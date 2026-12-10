@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28c4fa"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#080a11"/><rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="2"/><text x="32" y="42" font-family="Syne,Arial,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="url(#g)">XM</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#38bdf8"/>
+      <stop offset=".52" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="5" fill="#090d16"/>
+  <g fill="#38bdf808" stroke="url(#g)" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M22 2 40 12v20L22 42 4 32V12L22 2Z"/>
+    <path d="M11 14h5l6 7 6-7h5v16h-4V20l-7 8-7-8v10h-4V14Z"/>
+  </g>
+</svg>

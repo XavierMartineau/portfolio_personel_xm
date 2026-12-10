@@ -224,7 +224,7 @@ export const route = document.body.dataset.route || "/";
 
 /**
  * Convertit une route logique en URL de fichier relative à la page courante.
- * Ex. "/projets/wip-01/3d" => "html/projet-3d.html?id=wip-01"
+ * Ex. "/projets/wip-01/ressources" => "html/projet-ressources.html?id=wip-01"
  */
 export function href(to) {
   const [path, hash = ""] = to.split("#");
@@ -234,9 +234,10 @@ export function href(to) {
   if (path === "/") return (IN_ROOT ? "index.html" : "../index.html") + (hash ? `#${hash}` : "");
   if (PAGES[path]) file = PAGES[path];
   else {
-    // /projets/<id> => projet.html?id=<id> ; /projets/<id>/3d => projet-3d.html?id=<id>
-    const match = path.match(/^\/projets\/([^/]+)(\/3d)?$/);
-    file = match ? `${match[2] ? "projet-3d" : "projet"}.html?id=${encodeURIComponent(match[1])}` : "404.html";
+    // Les anciennes URL 3D restent valides ; les ressources ont leur propre page.
+    const match = path.match(/^\/projets\/([^/]+)(\/3d|\/ressources)?$/);
+    const page = match && (match[2] === "/3d" ? "projet-3d" : match[2] === "/ressources" ? "projet-ressources" : "projet");
+    file = match ? `${page}.html?id=${encodeURIComponent(match[1])}` : "404.html";
   }
   return folder + file + (hash ? `#${hash}` : "");
 }
@@ -261,7 +262,7 @@ export function isActiveRoute(path) {
  * ------------------------------------------------------------------------- */
 /** Charge data/projects.json (source unique de tout le contenu du site). */
 export async function loadProjects() {
-  const response = await fetch(new URL("../data/projects.json", import.meta.url));
+  const response = await fetch(new URL("../data/projects.json", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error("Project data unavailable");
   return response.json();
 }
